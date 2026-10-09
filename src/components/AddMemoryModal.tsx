@@ -4,6 +4,7 @@ import { Memory, MoodId, StarColorId } from '../types';
 import { MOODS, STAR_COLORS, INITIAL_COLLECTIONS, AESTHETIC_PHOTOS } from '../data/constants';
 import { OrigamiStar } from './OrigamiStar';
 import { playFoldSound, playStarDrop } from '../utils/audio';
+import { X, MapPin, ImagePlus, Sparkles, Loader2 } from 'lucide-react';
 
 interface AddMemoryModalProps {
   isOpen: boolean;
@@ -125,7 +126,7 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
           onClick={onClose}
           className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#fae4d5] hover:bg-[#f4dfcf] text-[#444841] flex items-center justify-center transition-transform hover:rotate-90"
         >
-          <span className="material-symbols-outlined text-[18px]">close</span>
+          <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
@@ -246,9 +247,7 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                 Where did this take place? (Optional)
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#444841] text-[16px]">
-                  location_on
-                </span>
+                <MapPin className="absolute left-3 top-2.5 text-[#444841] w-4 h-4" />
                 <input
                   type="text"
                   value={location}
@@ -307,7 +306,7 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
 
               {/* Upload Custom photo button */}
               <label className="relative w-20 h-20 rounded-lg shrink-0 border-2 border-dashed border-[#cab067] bg-[#fff8f5] hover:bg-[#ffeadb] cursor-pointer flex flex-col items-center justify-center text-center p-1 transition-colors">
-                <span className="material-symbols-outlined text-[18px] text-[#715c1c]">add_photo_alternate</span>
+                <ImagePlus className="w-5 h-5 text-[#715c1c]" />
                 <span className="text-[10px] text-[#715c1c] font-semibold leading-tight mt-0.5">Upload</span>
                 <input
                   type="file"
@@ -334,9 +333,11 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
               disabled={isFolding}
               className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 disabled:opacity-50"
             >
-              <span className="material-symbols-outlined text-[20px]">
-                {isFolding ? 'hourglass_top' : 'auto_awesome'}
-              </span>
+              {isFolding ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Sparkles className="w-5 h-5" />
+              )}
               <span>{isFolding ? 'Folding Star...' : 'Fold & Tuck into Jar'}</span>
             </button>
           </div>

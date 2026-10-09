@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Memory } from '../../types';
 import { OrigamiStar } from '../OrigamiStar';
 import { MOODS } from '../../data/constants';
+import { Calendar, Plus, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface CalendarViewProps {
   memories: Memory[];
@@ -68,7 +69,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-b border-[#ebd6c7] pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d9e7ce] text-[#3e4a38] text-[12px] font-semibold mb-2">
-            <span className="material-symbols-outlined text-[16px]">calendar_today</span>
+            <Calendar className="w-4 h-4 text-[#3e4a38]" />
             <span>Gentle Days Chronicle</span>
           </div>
           <h1 className="font-serif text-[32px] sm:text-[38px] font-semibold text-[#241910] leading-tight">
@@ -83,7 +84,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           onClick={onOpenAddModal}
           className="self-start sm:self-center flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[13px] font-semibold shadow-xs"
         >
-          <span className="material-symbols-outlined text-[18px]">add</span>
+          <Plus className="w-4 h-4" />
           <span>Fold Today's Star</span>
         </button>
       </div>
@@ -102,14 +103,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 className="w-9 h-9 rounded-full hover:bg-[#ffeadb] flex items-center justify-center text-[#444841]"
                 title="Previous month"
               >
-                <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+                <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={handleNextMonth}
                 className="w-9 h-9 rounded-full hover:bg-[#ffeadb] flex items-center justify-center text-[#444841]"
                 title="Next month"
               >
-                <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+                <ChevronRight className="w-5 h-5" />
               </button>
             </div>
           </div>

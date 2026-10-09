@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Memory } from '../types';
 import { isSoundEnabled, setSoundEnabled } from '../utils/audio';
+import { Flower2, X, Download, FileText, Upload } from 'lucide-react';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -91,9 +92,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#ebd6c7]/60 pb-3">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#715c1c] text-[24px]">
-              spa
-            </span>
+            <Flower2 className="w-6 h-6 text-[#715c1c]" />
             <h2 className="font-serif text-[22px] font-semibold text-[#241910]">
               Sanctuary & Keepsake Settings
             </h2>
@@ -102,7 +101,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-[#fae4d5] hover:bg-[#f4dfcf] flex items-center justify-center text-[#444841]"
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -134,14 +133,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClick={handleExportJson}
               className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fae4d5] text-[#241910] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">download</span>
+              <Download className="w-4 h-4" />
               <span>Export as JSON</span>
             </button>
             <button
               onClick={handleExportText}
               className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fae4d5] text-[#241910] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">description</span>
+              <FileText className="w-4 h-4" />
               <span>Export as Text</span>
             </button>
           </div>
@@ -153,7 +152,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             Restore Backup
           </label>
           <label className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-dashed border-[#cab067] bg-[#fff8f5] hover:bg-[#ffeadb] text-[#715c1c] text-[13px] font-semibold cursor-pointer transition-colors">
-            <span className="material-symbols-outlined text-[18px]">upload</span>
+            <Upload className="w-4 h-4" />
             <span>Upload Backup JSON File</span>
             <input type="file" accept=".json" onChange={handleImportFile} className="hidden" />
           </label>

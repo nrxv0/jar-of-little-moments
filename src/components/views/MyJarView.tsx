@@ -5,6 +5,7 @@ import { PromptCard } from '../PromptCard';
 import { StatsBento } from '../StatsBento';
 import { RecentlyUnfolded } from '../RecentlyUnfolded';
 import { playChime } from '../../utils/audio';
+import { Sparkles, Dices, BookOpen } from 'lucide-react';
 
 interface MyJarViewProps {
   memories: Memory[];
@@ -29,9 +30,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
       <section className="relative pt-6 pb-2 flex flex-col items-center text-center max-w-3xl mx-auto">
         {/* Greeting Pill with subtle floating star */}
         <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#ffeadb] border border-[#ebd6c7]/60 shadow-xs mb-3 animate-pulse">
-          <span className="material-symbols-outlined text-[#715c1c] text-[18px]">
-            temp_preferences_custom
-          </span>
+          <Sparkles className="w-4 h-4 text-[#715c1c]" />
           <span className="text-[13px] font-semibold text-[#444841]">
             Hello, little dreamer • Today is Thursday, October 24
           </span>
@@ -51,7 +50,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
             onClick={() => onOpenAddModal()}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
           >
-            <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
+            <Sparkles className="w-5 h-5" />
             <span>Add a Little Moment</span>
           </button>
 
@@ -62,7 +61,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
             }}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-[#ffeadb] text-[#241910] hover:bg-[#fae4d5] text-[14px] font-semibold shadow-xs hover:shadow-md transition-all transform hover:-translate-y-0.5 border border-[#ebd6c7]"
           >
-            <span className="material-symbols-outlined text-[20px] text-[#715c1c]">casino</span>
+            <Dices className="w-5 h-5 text-[#715c1c]" />
             <span>Unfold Random Star</span>
           </button>
 
@@ -70,7 +69,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
             onClick={onGoToJournal}
             className="flex items-center gap-1.5 px-4 py-3 rounded-full text-[#7d5356] hover:text-[#241910] text-[14px] font-semibold transition-colors"
           >
-            <span className="material-symbols-outlined text-[18px]">menu_book</span>
+            <BookOpen className="w-4 h-4" />
             <span className="underline decoration-[#7d5356]/40 underline-offset-4">
               Visit My Journal
             </span>

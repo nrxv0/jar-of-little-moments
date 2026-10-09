@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Memory, MoodId, StarColorId } from '../../types';
 import { MOODS, STAR_COLORS } from '../../data/constants';
 import { OrigamiStar } from '../OrigamiStar';
+import { BookOpen, PlusCircle, Search, X, Heart, LayoutGrid, List } from 'lucide-react';
 
 interface JournalViewProps {
   memories: Memory[];
@@ -44,7 +45,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-b border-[#ebd6c7] pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fde092]/30 text-[#715c1c] text-[12px] font-semibold mb-2">
-            <span className="material-symbols-outlined text-[16px]">menu_book</span>
+            <BookOpen className="w-4 h-4 text-[#715c1c]" />
             <span>Your Personal Keepsake Anthology</span>
           </div>
           <h1 className="font-serif text-[32px] sm:text-[38px] font-semibold text-[#241910] leading-tight">
@@ -59,7 +60,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
           onClick={onOpenAddModal}
           className="self-start sm:self-center flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[13px] font-semibold shadow-xs transition-all"
         >
-          <span className="material-symbols-outlined text-[18px]">add_circle</span>
+          <PlusCircle className="w-4 h-4" />
           <span>Fold New Memory</span>
         </button>
       </div>
@@ -69,9 +70,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
         <div className="flex flex-col md:flex-row items-center gap-3">
           {/* Search Bar */}
           <div className="relative w-full md:flex-1">
-            <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#444841] text-[18px]">
-              search
-            </span>
+            <Search className="absolute left-3 top-2.5 text-[#444841] w-4 h-4" />
             <input
               type="text"
               value={searchQuery}
@@ -84,7 +83,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-2.5 text-[#444841] hover:text-[#241910]"
               >
-                <span className="material-symbols-outlined text-[16px]">close</span>
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -99,9 +98,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   : 'bg-[#fff8f5] text-[#444841] border-[#ebd6c7] hover:bg-[#ffeadb]'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]">
-                {onlyFavorites ? 'favorite' : 'favorite_border'}
-              </span>
+              <Heart className={`w-4 h-4 ${onlyFavorites ? 'fill-[#7d5356]' : ''}`} />
               <span>Favorites Only</span>
             </button>
 
@@ -113,7 +110,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 }`}
                 title="Polaroid Grid View"
               >
-                <span className="material-symbols-outlined">grid_view</span>
+                <LayoutGrid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('chronicle')}
@@ -122,7 +119,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 }`}
                 title="Linen Chronicle View"
               >
-                <span className="material-symbols-outlined">view_agenda</span>
+                <List className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -266,9 +263,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       className="text-[#7d5356] hover:scale-110 transition-transform"
                       title={m.favorited ? 'Favorited' : 'Favorite'}
                     >
-                      <span className="material-symbols-outlined text-[18px]">
-                        {m.favorited ? 'favorite' : 'favorite_border'}
-                      </span>
+                      <Heart className={`w-4 h-4 ${m.favorited ? 'fill-[#7d5356]' : ''}`} />
                     </button>
                     <span className="text-[#55624f] font-semibold text-[12px] group-hover:underline">
                       Read note →
@@ -341,9 +336,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       }}
                       className="text-[#7d5356] flex items-center gap-1"
                     >
-                      <span className="material-symbols-outlined text-[16px]">
-                        {m.favorited ? 'favorite' : 'favorite_border'}
-                      </span>
+                      <Heart className={`w-4 h-4 ${m.favorited ? 'fill-[#7d5356]' : ''}`} />
                       <span>{m.favorited ? 'In Favorites' : 'Save'}</span>
                     </button>
                   </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Memory } from '../types';
 import { MOODS, STAR_COLORS } from '../data/constants';
+import { Pin, ChevronRight, Star, Sparkles } from 'lucide-react';
 
 interface RecentlyUnfoldedProps {
   memories: Memory[];
@@ -29,9 +30,7 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-[#7d5356] text-[22px]">
-            push_pin
-          </span>
+          <Pin className="w-5 h-5 text-[#7d5356]" />
           <h2 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#241910] tracking-tight">
             Recently Unfolded Blessings
           </h2>
@@ -41,7 +40,7 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
           className="text-[13px] font-semibold text-[#7d5356] hover:text-[#241910] flex items-center gap-1 transition-colors"
         >
           <span>Explore All Collections</span>
-          <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+          <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
@@ -78,9 +77,7 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#fff1e8] to-[#fae4d5] p-4 text-center">
-                    <span className="material-symbols-outlined text-[#715c1c] text-[36px] mb-1">
-                      auto_awesome
-                    </span>
+                    <Sparkles className="w-8 h-8 text-[#715c1c] mb-1" />
                     <span className="font-serif italic text-[14px] text-[#444841]">
                       Folded with golden thoughts
                     </span>
@@ -109,9 +106,7 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
 
                 <div className="pt-3 mt-2 flex items-center justify-between text-[#444841] text-[12px] border-t border-[#ebd6c7]/50 font-medium">
                   <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[15px] text-[#cab067]">
-                      star
-                    </span>
+                    <Star className="w-3.5 h-3.5 fill-[#cab067] text-[#cab067]" />
                     <span>{starColor.name}</span>
                   </span>
                   <span className="group-hover:text-[#55624f] font-semibold transition-colors flex items-center gap-0.5 text-[#7d5356]">

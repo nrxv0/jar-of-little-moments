@@ -1,4 +1,5 @@
 import React from 'react';
+import { Sparkles } from 'lucide-react';
 
 interface FooterProps {
   onOpenSettings: () => void;
@@ -10,9 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSettings, onExport }) => {
     <footer className="w-full bg-[#fff1e8]/80 py-6 mt-10 border-t border-[#ebd6c7]/60">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-1.5 text-[#444841] text-[12px] font-medium">
-          <span className="material-symbols-outlined text-[16px] text-[#715c1c]">
-            auto_awesome
-          </span>
+          <Sparkles className="w-4 h-4 text-[#715c1c]" />
           <span>Preserving tender days, gentle memories & folded blessings</span>
         </div>
 

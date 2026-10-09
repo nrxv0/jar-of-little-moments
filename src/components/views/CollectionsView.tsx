@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Collection, Memory } from '../../types';
 import { INITIAL_COLLECTIONS } from '../../data/constants';
 import { OrigamiStar } from '../OrigamiStar';
+import { FolderHeart, FolderPlus, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 
 interface CollectionsViewProps {
   memories: Memory[];
@@ -52,7 +53,7 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-b border-[#ebd6c7] pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fae4d5] text-[#7d5356] text-[12px] font-semibold mb-2">
-            <span className="material-symbols-outlined text-[16px]">folder_special</span>
+            <FolderHeart className="w-4 h-4 text-[#7d5356]" />
             <span>Scrapbook Envelopes</span>
           </div>
           <h1 className="font-serif text-[32px] sm:text-[38px] font-semibold text-[#241910] leading-tight">
@@ -67,7 +68,7 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
           onClick={() => setIsCreatingNew(true)}
           className="self-start sm:self-center flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ffeadb] text-[#715c1c] hover:bg-[#fae4d5] text-[13px] font-semibold border border-[#ebd6c7] transition-all"
         >
-          <span className="material-symbols-outlined text-[18px]">create_new_folder</span>
+          <FolderPlus className="w-4 h-4" />
           <span>New Collection</span>
         </button>
       </div>
@@ -136,7 +137,7 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
                 className="w-9 h-9 rounded-full bg-[#fff1e8] hover:bg-[#fae4d5] flex items-center justify-center text-[#241910] transition-colors"
                 title="Back to all albums"
               >
-                <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+                <ArrowLeft className="w-5 h-5" />
               </button>
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-[#715c1c] font-semibold">
@@ -229,9 +230,7 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
                   />
                   {/* Washi tape badge */}
                   <div className="absolute top-3 left-3 bg-[#ffffff]/90 backdrop-blur-xs px-3 py-1 rounded-full text-[11px] font-semibold text-[#241910] shadow-xs flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[15px] text-[#715c1c]">
-                      {col.icon}
-                    </span>
+                    <Sparkles className="w-3.5 h-3.5 text-[#715c1c]" />
                     <span>{count} {count === 1 ? 'Memory' : 'Memories'}</span>
                   </div>
                 </div>
@@ -249,9 +248,7 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
 
                   <div className="pt-4 mt-3 border-t border-[#ebd6c7]/50 flex items-center justify-between text-[12px] font-semibold text-[#7d5356]">
                     <span>Open Album Envelope</span>
-                    <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
-                      arrow_forward
-                    </span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </div>

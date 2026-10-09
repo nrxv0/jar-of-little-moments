@@ -1,6 +1,7 @@
 import React from 'react';
 import { Memory } from '../types';
 import { MOODS } from '../data/constants';
+import { BookOpen, Star, TrendingUp, Calendar, Sparkles, Heart, Award } from 'lucide-react';
 
 interface StatsBentoProps {
   memories: Memory[];
@@ -36,9 +37,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-[#55624f] text-[22px]">
-            auto_stories
-          </span>
+          <BookOpen className="w-5 h-5 text-[#55624f]" />
           <h2 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#241910] tracking-tight">
             Your Little Joys at a Glance
           </h2>
@@ -56,7 +55,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
               Jar Census
             </span>
             <span className="w-7 h-7 rounded-full bg-[#fde092]/40 text-[#715c1c] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]">stars</span>
+              <Star className="w-4 h-4 fill-[#cab067] text-[#cab067]" />
             </span>
           </div>
           <div className="my-2">
@@ -68,7 +67,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
             </div>
           </div>
           <div className="flex items-center gap-1 text-[12px] text-[#55624f] font-semibold">
-            <span className="material-symbols-outlined text-[14px]">trending_up</span>
+            <TrendingUp className="w-3.5 h-3.5" />
             <span>All safely tucked inside</span>
           </div>
         </div>
@@ -80,7 +79,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
               Weekly Bloom
             </span>
             <span className="w-7 h-7 rounded-full bg-[#d9e7ce] text-[#3e4a38] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]">calendar_today</span>
+              <Calendar className="w-4 h-4" />
             </span>
           </div>
           <div className="my-2">
@@ -106,7 +105,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
               Dominant Tone
             </span>
             <span className="w-7 h-7 rounded-full bg-[#fdc7c9] text-[#795153] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]">spa</span>
+              <Sparkles className="w-4 h-4" />
             </span>
           </div>
           <div className="my-2">
@@ -129,7 +128,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
               Gentle Habit
             </span>
             <span className="w-7 h-7 rounded-full bg-[#ffeadb] text-[#715c1c] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[16px]">favorite</span>
+              <Heart className="w-4 h-4 fill-[#715c1c]" />
             </span>
           </div>
           <div className="my-2">
@@ -141,7 +140,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
             </div>
           </div>
           <div className="flex items-center gap-1 text-[12px] text-[#715c1c] font-semibold">
-            <span className="material-symbols-outlined text-[14px]">verified</span>
+            <Award className="w-3.5 h-3.5" />
             <span>Your longest streak yet!</span>
           </div>
         </div>

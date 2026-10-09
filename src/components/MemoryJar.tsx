@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Memory } from '../types';
 import { STAR_COLORS } from '../data/constants';
 import { playJarTap, playChime } from '../utils/audio';
+import { Heart, Flower2, Sparkles } from 'lucide-react';
 
 interface MemoryJarProps {
   memories: Memory[];
@@ -111,9 +112,7 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
 
           {/* Handwritten Washi Label on Glass */}
           <div className="absolute top-12 left-1/2 -translate-x-1/2 z-30 bg-[#fae4d5]/95 backdrop-blur-xs px-4 py-1.5 rounded-sm shadow-xs rotate-[-2deg] flex items-center gap-1.5 border border-[#ebd6c7]/70 washi-tape pointer-events-none">
-            <span className="material-symbols-outlined text-[#715c1c] text-[14px]">
-              favorite
-            </span>
+            <Heart className="w-3.5 h-3.5 text-[#715c1c] fill-[#715c1c]" />
             <span className="text-[12px] text-[#241910] font-semibold tracking-wide">
               {memories.length} Little Joys Inside
             </span>
@@ -227,15 +226,11 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
 
       {/* Surrounding Whimsical Scenery: Pressed Wildflowers & Warm Intention */}
       <div className="absolute bottom-5 left-8 hidden lg:flex items-center gap-1.5 text-[#444841] text-[12px] font-medium opacity-80">
-        <span className="material-symbols-outlined text-[#7d5356] text-[18px]">
-          local_florist
-        </span>
+        <Flower2 className="w-4 h-4 text-[#7d5356]" />
         <span>Pressed chamomile & autumn cedar</span>
       </div>
       <div className="absolute bottom-5 right-8 hidden lg:flex items-center gap-1.5 text-[#444841] text-[12px] font-medium opacity-80">
-        <span className="material-symbols-outlined text-[#715c1c] text-[18px]">
-          flare
-        </span>
+        <Sparkles className="w-4 h-4 text-[#715c1c]" />
         <span>Every star folded with warm intention</span>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { Memory } from '../../types';
 import { MOODS, STAR_COLORS } from '../../data/constants';
 import { OrigamiStar } from '../OrigamiStar';
 import { playChime, playFoldSound } from '../../utils/audio';
+import { Dices, Sparkles, Loader2, Heart, Flower2 } from 'lucide-react';
 
 interface SurpriseMeViewProps {
   memories: Memory[];
@@ -54,7 +55,7 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
       {/* Header */}
       <div className="text-center pt-4 max-w-xl">
         <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#fde092]/30 text-[#715c1c] text-[12px] font-semibold mb-2">
-          <span className="material-symbols-outlined text-[16px]">casino</span>
+          <Dices className="w-4 h-4 text-[#715c1c]" />
           <span>A Gentle Surprise From Past Days</span>
         </div>
         <h1 className="font-serif text-[34px] sm:text-[40px] font-semibold text-[#241910] leading-tight">
@@ -90,9 +91,11 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
               disabled={isUnfolding}
               className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[15px] font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span className="material-symbols-outlined text-[20px]">
-                {isUnfolding ? 'hourglass_top' : 'auto_awesome'}
-              </span>
+              {isUnfolding ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Sparkles className="w-5 h-5" />
+              )}
               <span>{isUnfolding ? 'Unfolding paper...' : 'Reach In & Unfold a Star'}</span>
             </button>
           </div>
@@ -123,9 +126,7 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
                 className="text-[#7d5356] hover:scale-110 transition-transform"
                 title="Favorite"
               >
-                <span className="material-symbols-outlined text-[20px]">
-                  {currentMemory.favorited ? 'favorite' : 'favorite_border'}
-                </span>
+                <Heart className={`w-5 h-5 ${currentMemory.favorited ? 'fill-[#7d5356]' : ''}`} />
               </button>
             </div>
 
@@ -177,7 +178,7 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
                 disabled={isUnfolding}
                 className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[13px] font-semibold transition-all shadow-xs"
               >
-                <span className="material-symbols-outlined text-[16px]">casino</span>
+                <Dices className="w-4 h-4" />
                 <span>Unfold Another Star</span>
               </button>
             </div>
@@ -187,7 +188,7 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
 
       {/* Gentle Affirmation Card */}
       <div className="bg-[#ffffff] p-6 rounded-2xl border border-[#ebd6c7] max-w-xl text-center shadow-xs">
-        <span className="material-symbols-outlined text-[#715c1c] text-[24px]">spa</span>
+        <Flower2 className="w-6 h-6 text-[#715c1c] mx-auto" />
         <p className="font-serif italic text-[16px] text-[#241910] mt-1 mb-1">
           “May you remember that what brought you peace once still lives within you now.”
         </p>

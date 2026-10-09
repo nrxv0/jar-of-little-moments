@@ -1,5 +1,6 @@
 import React from 'react';
 import { ActiveTab } from '../types';
+import { Star, PlusCircle, Settings } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -85,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="hidden md:flex items-center gap-1.5 bg-[#fde092]/30 text-[#715c1c] border border-[#fde092]/60 px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer hover:bg-[#fde092]/40 transition-colors shadow-xs"
               title="Total folded stars inside jar"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#cab067]">star</span>
+              <Star className="w-4 h-4 text-[#cab067] fill-[#cab067]" />
               <span>{starCount} Little Stars Collected</span>
             </div>
 
@@ -94,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenAddModal}
               className="flex items-center gap-1.5 bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] px-4 py-1.5 rounded-full text-[13px] font-semibold shadow-[0_2px_6px_-1px_rgba(81,67,56,0.12)] transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span className="material-symbols-outlined text-[18px]">add_circle</span>
+              <PlusCircle className="w-4 h-4" />
               <span className="hidden sm:inline">Add Moment</span>
             </button>
 
@@ -116,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-8 h-8 flex items-center justify-center rounded-full text-[#444841] hover:bg-[#ffeadb] hover:text-[#241910] transition-colors"
                 title="Sanctuary Settings & Export"
               >
-                <span className="material-symbols-outlined text-[20px]">settings</span>
+                <Settings className="w-5 h-5" />
               </button>
             </div>
           </div>
