@@ -1,0 +1,347 @@
+import React, { useState } from 'react';
+import confetti from 'canvas-confetti';
+import { Memory, MoodId, StarColorId } from '../types';
+import { MOODS, STAR_COLORS, INITIAL_COLLECTIONS, AESTHETIC_PHOTOS } from '../data/constants';
+import { OrigamiStar } from './OrigamiStar';
+import { playFoldSound, playStarDrop } from '../utils/audio';
+
+interface AddMemoryModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onAddMemory: (memory: Memory) => void;
+  initialPrompt?: string;
+  totalCurrentStars: number;
+}
+
+export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
+  isOpen,
+  onClose,
+  onAddMemory,
+  initialPrompt,
+  totalCurrentStars,
+}) => {
+  const [title, setTitle] = useState(initialPrompt || '');
+  const [body, setBody] = useState('');
+  const [selectedMood, setSelectedMood] = useState<MoodId>('peaceful');
+  const [selectedColor, setSelectedColor] = useState<StarColorId>('butter');
+  const [selectedCollection, setSelectedCollection] = useState(INITIAL_COLLECTIONS[0]?.id || '');
+  const [location, setLocation] = useState('');
+  const [selectedPhoto, setSelectedPhoto] = useState<string>(AESTHETIC_PHOTOS[0].url);
+  const [isFolding, setIsFolding] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleFoldAndSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim() && !body.trim()) return;
+
+    setIsFolding(true);
+    playFoldSound();
+
+    const today = new Date();
+    const formatted = today.toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    });
+
+    // Fire gentle pastel confetti
+    setTimeout(() => {
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#FDE092', '#EEB9BB', '#BDCBB3', '#E8D5F2', '#CCE5E8'],
+        disableForReducedMotion: true,
+      });
+      playStarDrop();
+    }, 400);
+
+    setTimeout(() => {
+      const newMemory: Memory = {
+        id: `mem-${Date.now()}`,
+        starNumber: totalCurrentStars + 1,
+        title: title.trim() || 'A Quiet Little Wonder',
+        body: body.trim() || 'A gentle moment held softly in the heart.',
+        mood: selectedMood,
+        starColor: selectedColor,
+        date: today.toISOString().split('T')[0],
+        formattedDate: formatted,
+        time: today.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+        location: location.trim() || undefined,
+        imageUrl: selectedPhoto || undefined,
+        collectionId: selectedCollection,
+        favorited: false,
+        unfoldedCount: 0,
+        xOffset: 20 + Math.floor(Math.random() * 55),
+        yOffset: 25 + Math.floor(Math.random() * 55),
+        rotation: Math.floor(Math.random() * 80) - 40,
+        scale: 1.05 + Math.random() * 0.15,
+      };
+
+      onAddMemory(newMemory);
+      setIsFolding(false);
+      onClose();
+      // Reset form
+      setTitle('');
+      setBody('');
+      setLocation('');
+    }, 850);
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          setSelectedPhoto(event.target.result as string);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#241910]/45 backdrop-blur-sm overflow-y-auto animate-in fade-in"
+      onClick={onClose}
+    >
+      <div
+        className={`relative w-full max-w-2xl bg-[#ffffff] rounded-2xl shadow-2xl p-6 sm:p-8 my-8 border border-[#ebd6c7] transition-all duration-300 ${
+          isFolding ? 'scale-90 opacity-80' : 'scale-100 opacity-100'
+        }`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Washi tape strip on top */}
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-44 h-7 bg-[#d9e7ce]/90 backdrop-blur-xs rounded-xs shadow-xs flex items-center justify-center rotate-[-1deg] pointer-events-none washi-tape border border-[#bdcbb3]/70">
+          <span className="text-[11px] font-semibold text-[#3e4a38] tracking-widest uppercase">
+            ✧ fold a lucky star
+          </span>
+        </div>
+
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#fae4d5] hover:bg-[#f4dfcf] text-[#444841] flex items-center justify-center transition-transform hover:rotate-90"
+        >
+          <span className="material-symbols-outlined text-[18px]">close</span>
+        </button>
+
+        {/* Modal Header */}
+        <div className="flex items-center gap-3 mb-5 pt-1">
+          <div className="w-12 h-12 rounded-full bg-[#fde092]/40 flex items-center justify-center text-[#715c1c] shadow-xs">
+            <OrigamiStar colorId={selectedColor} size={32} rotation={12} />
+          </div>
+          <div>
+            <h2 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#241910] leading-tight">
+              Tuck Away a Gentle Memory
+            </h2>
+            <p className="text-[13px] text-[#444841]">
+              Fold this moment into Star #{totalCurrentStars + 1} and drop it softly into your jar.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleFoldAndSave} className="flex flex-col gap-5">
+          {/* Paper Color Strip Selector */}
+          <div>
+            <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-2">
+              Choose Origami Paper Color
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {Object.values(STAR_COLORS).map((star) => {
+                const isSelected = selectedColor === star.id;
+                return (
+                  <button
+                    type="button"
+                    key={star.id}
+                    onClick={() => {
+                      playFoldSound();
+                      setSelectedColor(star.id);
+                    }}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all ${
+                      isSelected
+                        ? 'border-[#715c1c] bg-[#fff1e8] shadow-xs ring-2 ring-[#cab067]/40'
+                        : 'border-[#ebd6c7]/60 hover:bg-[#fff8f5]'
+                    }`}
+                  >
+                    <OrigamiStar colorId={star.id} size={22} rotation={10} />
+                    <div className="overflow-hidden">
+                      <div className="text-[12px] font-semibold text-[#241910] truncate">
+                        {star.name.replace(' Star', '')}
+                      </div>
+                      <div className="text-[10px] text-[#444841] truncate">
+                        {star.meaning.split(',')[0]}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mood Pill Selector */}
+          <div>
+            <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-2">
+              How did this moment feel?
+            </label>
+            <div className="flex flex-wrap gap-1.5">
+              {Object.values(MOODS).map((m) => {
+                const isSelected = selectedMood === m.id;
+                return (
+                  <button
+                    type="button"
+                    key={m.id}
+                    onClick={() => setSelectedMood(m.id)}
+                    className={`px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5 transition-all ${
+                      isSelected
+                        ? `${m.bgClass} ring-2 ring-[#7d5356]/40 shadow-xs scale-105`
+                        : 'bg-[#fff1e8] text-[#444841] hover:bg-[#fae4d5]'
+                    }`}
+                  >
+                    <span>{m.emoji}</span>
+                    <span>{m.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Title & Body Inputs */}
+          <div className="flex flex-col gap-3">
+            <div>
+              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+                Memory Title
+              </label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Steaming mug by the misty bay window..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[15px] focus:outline-none focus:border-[#55624f] focus:ring-2 focus:ring-[#55624f]/20 shadow-inner"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+                The Story / What made you smile?
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={body}
+                onChange={(e) => setBody(e.target.value)}
+                placeholder="Write the little sights, warm aromas, kind words, or quiet feelings you want to remember forever..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[15px] focus:outline-none focus:border-[#55624f] focus:ring-2 focus:ring-[#55624f]/20 shadow-inner resize-none font-serif italic"
+              ></textarea>
+            </div>
+          </div>
+
+          {/* Location & Collection */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+                Where did this take place? (Optional)
+              </label>
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#444841] text-[16px]">
+                  location_on
+                </span>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="e.g. Attic balcony, Park bench"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[13px] focus:outline-none focus:border-[#55624f]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+                Scrapbook Collection
+              </label>
+              <select
+                value={selectedCollection}
+                onChange={(e) => setSelectedCollection(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[13px] focus:outline-none focus:border-[#55624f]"
+              >
+                {INITIAL_COLLECTIONS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Aesthetic Polaroid Photo Selector */}
+          <div>
+            <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-2">
+              Attach a Polaroid Memory Photo
+            </label>
+            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+              {AESTHETIC_PHOTOS.map((photo, i) => {
+                const isSelected = selectedPhoto === photo.url;
+                return (
+                  <div
+                    key={i}
+                    onClick={() => setSelectedPhoto(photo.url)}
+                    className={`relative w-20 h-20 rounded-lg overflow-hidden shrink-0 cursor-pointer border-2 transition-all ${
+                      isSelected
+                        ? 'border-[#55624f] scale-105 shadow-md ring-2 ring-[#a9b7a0]'
+                        : 'border-[#ebd6c7] opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={photo.url} alt={photo.title} className="w-full h-full object-cover" />
+                    {isSelected && (
+                      <span className="absolute top-1 right-1 bg-[#55624f] text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px]">
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Upload Custom photo button */}
+              <label className="relative w-20 h-20 rounded-lg shrink-0 border-2 border-dashed border-[#cab067] bg-[#fff8f5] hover:bg-[#ffeadb] cursor-pointer flex flex-col items-center justify-center text-center p-1 transition-colors">
+                <span className="material-symbols-outlined text-[18px] text-[#715c1c]">add_photo_alternate</span>
+                <span className="text-[10px] text-[#715c1c] font-semibold leading-tight mt-0.5">Upload</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+          </div>
+
+          {/* Submit Actions */}
+          <div className="flex items-center justify-between pt-3 border-t border-[#ebd6c7]/60">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-full bg-[#ffeadb] text-[#444841] text-[13px] font-semibold hover:bg-[#fae4d5] transition-colors"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              disabled={isFolding}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 disabled:opacity-50"
+            >
+              <span className="material-symbols-outlined text-[20px]">
+                {isFolding ? 'hourglass_top' : 'auto_awesome'}
+              </span>
+              <span>{isFolding ? 'Folding Star...' : 'Fold & Tuck into Jar'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};

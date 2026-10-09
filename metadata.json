@@ -1,0 +1,6 @@
+{
+  "name": "Little Moments",
+  "description": "A little place for all the good things. Tuck away tender smiles, warm mugs, and quiet triumphs in your origami memory jar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

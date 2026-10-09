@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Quicksand", system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
+
+  --color-surface: #fff8f5;
+  --color-surface-dim: #ebd6c7;
+  --color-surface-bright: #fff8f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff1e8;
+  --color-surface-container: #ffeadb;
+  --color-surface-container-high: #fae4d5;
+  --color-surface-container-highest: #f4dfcf;
+  --color-on-surface: #241910;
+  --color-on-surface-variant: #444841;
+
+  --color-primary: #55624f;
+  --color-primary-container: #a9b7a0;
+  --color-on-primary-container: #3c4836;
+  --color-primary-fixed: #d9e7ce;
+  --color-primary-fixed-dim: #bdcbb3;
+  --color-on-primary-fixed-variant: #3e4a38;
+
+  --color-secondary: #7d5356;
+  --color-secondary-container: #fdc7c9;
+  --color-on-secondary-container: #795153;
+  --color-secondary-fixed: #ffdada;
+  --color-secondary-fixed-dim: #eeb9bb;
+  --color-on-secondary-fixed-variant: #623c3f;
+
+  --color-tertiary: #715c1c;
+  --color-tertiary-container: #cab067;
+  --color-on-tertiary-container: #554302;
+  --color-tertiary-fixed: #fde092;
+  --color-tertiary-fixed-dim: #dfc479;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fff8f5;
+  color: #241910;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Tactile paper texture backdrop */
+.paper-texture {
+  background-color: #fff8f5;
+  background-image: radial-gradient(#d9ccba 0.75px, transparent 0.75px), radial-gradient(#eadbc9 0.75px, #fff8f5 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Washi tape edge effect */
+.washi-tape {
+  position: relative;
+  box-shadow: 0 1px 3px rgba(81, 67, 56, 0.08);
+}
+.washi-tape::before,
+.washi-tape::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.5) 3px,
+    rgba(255, 255, 255, 0.5) 6px
+  );
+}
+.washi-tape::before { left: -1px; }
+.washi-tape::after { right: -1px; }
+
+/* Subtle floating animations */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(4px) rotate(-2deg); }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 5s ease-in-out infinite;
+}
+
+/* Gentle glass jar glow */
+.jar-glow {
+  box-shadow: 0 20px 45px rgba(81, 67, 56, 0.12), inset 0 1px 6px rgba(255, 255, 255, 0.95);
+}
+
+/* Custom delicate scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fff8f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #ebd6c7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9ccba;
+}
