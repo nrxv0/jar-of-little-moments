@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ActiveTab, Memory, Collection, JarPersonalization } from './types';
 import {
   getStoredMemories,
@@ -11,6 +11,7 @@ import {
   resetStoredPersonalization,
 } from './utils/storage';
 import { DEFAULT_PERSONALIZATION } from './data/personalization';
+import { getEffectiveTheme, applyThemeToCssVariables } from './utils/theme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MemoryModal } from './components/MemoryModal';
@@ -48,6 +49,12 @@ export default function App() {
       return DEFAULT_PERSONALIZATION;
     }
   });
+
+  // Apply full theme variables to DOM on load and whenever palette or atmosphere changes
+  useEffect(() => {
+    const theme = getEffectiveTheme(personalization.palette, personalization.atmosphere);
+    applyThemeToCssVariables(theme, personalization.atmosphere);
+  }, [personalization.palette, personalization.atmosphere]);
 
   const [selectedMemory, setSelectedMemory] = useState<Memory | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -149,7 +156,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fff8f5] text-[#241910] flex flex-col font-sans selection:bg-[#fdc7c9] selection:text-[#301215] paper-texture">
+    <div
+      className="min-h-screen flex flex-col font-sans paper-texture transition-colors duration-300"
+      style={{
+        backgroundColor: 'var(--theme-bg-main)',
+        color: 'var(--theme-text-primary)',
+      }}
+    >
       {/* Top Fixed Header */}
       <Header
         activeTab={activeTab}
@@ -174,6 +187,7 @@ export default function App() {
             onExploreCollections={() => setActiveTab('collections')}
             onUnfoldRandom={handleUnfoldRandom}
             onOpenSettings={() => setIsSettingsOpen(true)}
+            onEmptyJar={handleEmptyJar}
           />
         )}
 

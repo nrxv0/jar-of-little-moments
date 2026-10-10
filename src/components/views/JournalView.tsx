@@ -42,23 +42,42 @@ export const JournalView: React.FC<JournalViewProps> = ({
   return (
     <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 pb-24 flex flex-col gap-8">
       {/* Page Title & Scrapbook Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-b border-[#ebd6c7] pb-6">
+      <div
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-b pb-6 transition-colors"
+        style={{ borderColor: 'var(--theme-border-subtle)' }}
+      >
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fde092]/30 text-[#715c1c] text-[12px] font-semibold mb-2">
-            <BookOpen className="w-4 h-4 text-[#715c1c]" />
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold mb-2"
+            style={{
+              backgroundColor: 'var(--theme-accent-badge-bg)',
+              color: 'var(--theme-accent-badge-text)',
+            }}
+          >
+            <BookOpen className="w-4 h-4" />
             <span>Your Personal Keepsake Anthology</span>
           </div>
-          <h1 className="font-serif text-[32px] sm:text-[38px] font-semibold text-[#241910] leading-tight">
+          <h1
+            className="font-serif text-[32px] sm:text-[38px] font-semibold leading-tight transition-colors duration-300"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
             The Memory Journal
           </h1>
-          <p className="text-[14px] text-[#444841]">
+          <p
+            className="text-[14px] transition-colors duration-300"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
             Every little blessing you’ve tucked away, chronicle-bound and preserved in quiet amber.
           </p>
         </div>
 
         <button
           onClick={onOpenAddModal}
-          className="self-start sm:self-center flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[13px] font-semibold shadow-xs transition-all"
+          className="self-start sm:self-center flex items-center gap-2 px-5 py-2.5 rounded-full text-[13px] font-semibold shadow-xs transition-all"
+          style={{
+            backgroundColor: 'var(--theme-primary-bg)',
+            color: 'var(--theme-primary-text)',
+          }}
         >
           <PlusCircle className="w-4 h-4" />
           <span>Fold New Memory</span>
@@ -66,22 +85,37 @@ export const JournalView: React.FC<JournalViewProps> = ({
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-[#ffffff] p-4 sm:p-5 rounded-2xl border border-[#ebd6c7] shadow-xs flex flex-col gap-4">
+      <div
+        className="p-4 sm:p-5 rounded-2xl border shadow-xs flex flex-col gap-4 transition-colors duration-300"
+        style={{
+          backgroundColor: 'var(--theme-bg-card)',
+          borderColor: 'var(--theme-border-subtle)',
+        }}
+      >
         <div className="flex flex-col md:flex-row items-center gap-3">
           {/* Search Bar */}
           <div className="relative w-full md:flex-1">
-            <Search className="absolute left-3 top-2.5 text-[#444841] w-4 h-4" />
+            <Search
+              className="absolute left-3 top-2.5 w-4 h-4"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search warm tea, autumn breeze, cozy moments..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[14px] focus:outline-none focus:border-[#55624f]"
+              className="w-full pl-9 pr-4 py-2 rounded-xl text-[14px] focus:outline-none transition-colors border"
+              style={{
+                backgroundColor: 'var(--theme-bg-input)',
+                borderColor: 'var(--theme-border-input)',
+                color: 'var(--theme-text-primary)',
+              }}
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-[#444841] hover:text-[#241910]"
+                className="absolute right-3 top-2.5 hover:opacity-100 opacity-70"
+                style={{ color: 'var(--theme-text-secondary)' }}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -92,31 +126,47 @@ export const JournalView: React.FC<JournalViewProps> = ({
           <div className="flex items-center gap-2 w-full md:w-auto justify-between">
             <button
               onClick={() => setOnlyFavorites(!onlyFavorites)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold border transition-colors ${
-                onlyFavorites
-                  ? 'bg-[#fdc7c9] text-[#7d5356] border-[#eeb9bb]'
-                  : 'bg-[#fff8f5] text-[#444841] border-[#ebd6c7] hover:bg-[#ffeadb]'
-              }`}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold border transition-colors"
+              style={{
+                backgroundColor: onlyFavorites ? 'var(--theme-accent-soft)' : 'var(--theme-bg-secondary)',
+                color: onlyFavorites ? 'var(--theme-text-primary)' : 'var(--theme-text-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+              }}
             >
-              <Heart className={`w-4 h-4 ${onlyFavorites ? 'fill-[#7d5356]' : ''}`} />
+              <Heart
+                className="w-4 h-4"
+                style={{
+                  fill: onlyFavorites ? 'currentColor' : 'none',
+                }}
+              />
               <span>Favorites Only</span>
             </button>
 
-            <div className="flex items-center bg-[#fff8f5] border border-[#ebd6c7] rounded-xl p-1">
+            <div
+              className="flex items-center border rounded-xl p-1"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+              }}
+            >
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-lg text-[16px] transition-colors ${
-                  viewMode === 'grid' ? 'bg-[#ffeadb] text-[#241910]' : 'text-[#444841]'
-                }`}
+                className="p-1.5 rounded-lg text-[16px] transition-colors"
+                style={{
+                  backgroundColor: viewMode === 'grid' ? 'var(--theme-bg-card-elevated)' : 'transparent',
+                  color: 'var(--theme-text-primary)',
+                }}
                 title="Polaroid Grid View"
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('chronicle')}
-                className={`p-1.5 rounded-lg text-[16px] transition-colors ${
-                  viewMode === 'chronicle' ? 'bg-[#ffeadb] text-[#241910]' : 'text-[#444841]'
-                }`}
+                className="p-1.5 rounded-lg text-[16px] transition-colors"
+                style={{
+                  backgroundColor: viewMode === 'chronicle' ? 'var(--theme-bg-card-elevated)' : 'transparent',
+                  color: 'var(--theme-text-primary)',
+                }}
                 title="Linen Chronicle View"
               >
                 <List className="w-4 h-4" />
@@ -126,17 +176,23 @@ export const JournalView: React.FC<JournalViewProps> = ({
         </div>
 
         {/* Mood Filters */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#ebd6c7]/50">
-          <span className="text-[11px] font-semibold text-[#444841] uppercase tracking-wider mr-1">
+        <div
+          className="flex flex-wrap items-center gap-1.5 pt-2 border-t"
+          style={{ borderColor: 'var(--theme-border-subtle)' }}
+        >
+          <span
+            className="text-[11px] font-semibold uppercase tracking-wider mr-1"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
             Mood:
           </span>
           <button
             onClick={() => setSelectedMood('all')}
-            className={`px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all ${
-              selectedMood === 'all'
-                ? 'bg-[#241910] text-[#ffffff]'
-                : 'bg-[#fff8f5] text-[#444841] hover:bg-[#fae4d5]'
-            }`}
+            className="px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all"
+            style={{
+              backgroundColor: selectedMood === 'all' ? 'var(--theme-primary-bg)' : 'var(--theme-bg-secondary)',
+              color: selectedMood === 'all' ? 'var(--theme-primary-text)' : 'var(--theme-text-secondary)',
+            }}
           >
             All Moods
           </button>
@@ -147,8 +203,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
               className={`px-2.5 py-1 rounded-full text-[12px] font-semibold flex items-center gap-1 transition-all ${
                 selectedMood === m.id
                   ? `${m.bgClass} ring-2 ring-black/10 shadow-xs`
-                  : 'bg-[#fff8f5] text-[#444841] hover:bg-[#fae4d5]'
+                  : ''
               }`}
+              style={{
+                backgroundColor: selectedMood === m.id ? undefined : 'var(--theme-bg-secondary)',
+                color: selectedMood === m.id ? undefined : 'var(--theme-text-secondary)',
+              }}
             >
               <span>{m.emoji}</span>
               <span>{m.name}</span>
@@ -158,7 +218,10 @@ export const JournalView: React.FC<JournalViewProps> = ({
       </div>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between text-[13px] text-[#444841] px-1">
+      <div
+        className="flex items-center justify-between text-[13px] px-1"
+        style={{ color: 'var(--theme-text-secondary)' }}
+      >
         <span>
           Showing <strong>{filteredMemories.length}</strong> folded blessings
         </span>
@@ -170,7 +233,8 @@ export const JournalView: React.FC<JournalViewProps> = ({
               setSelectedStarColor('all');
               setOnlyFavorites(false);
             }}
-            className="text-[#7d5356] hover:underline"
+            className="hover:underline font-semibold"
+            style={{ color: 'var(--theme-accent-warm)' }}
           >
             Clear filters
           </button>
@@ -179,24 +243,40 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
       {/* Grid or Chronicle Feed */}
       {filteredMemories.length === 0 ? (
-        <div className="bg-[#ffffff] rounded-2xl p-12 text-center border border-[#ebd6c7] flex flex-col items-center">
+        <div
+          className="rounded-2xl p-12 text-center border flex flex-col items-center transition-colors duration-300"
+          style={{
+            backgroundColor: 'var(--theme-bg-card)',
+            borderColor: 'var(--theme-border-subtle)',
+          }}
+        >
           <OrigamiStar size={48} colorId="butter" rotation={15} />
-          <h3 className="font-serif text-[20px] font-semibold text-[#241910] mt-3 mb-1">
+          <h3
+            className="font-serif text-[20px] font-semibold mt-3 mb-1"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
             No folded stars match your search
           </h3>
-          <p className="text-[14px] text-[#444841] max-w-sm mb-4">
+          <p
+            className="text-[14px] max-w-sm mb-4"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
             Try choosing a different mood or tuck away a new memory to fold into your jar.
           </p>
           <button
             onClick={onOpenAddModal}
-            className="px-5 py-2 rounded-full bg-[#a9b7a0] text-[#3c4836] font-semibold text-[13px]"
+            className="px-5 py-2 rounded-full font-semibold text-[13px]"
+            style={{
+              backgroundColor: 'var(--theme-primary-bg)',
+              color: 'var(--theme-primary-text)',
+            }}
           >
             Fold a Star Now
           </button>
         </div>
       ) : viewMode === 'grid' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredMemories.map((m, index) => {
+          {filteredMemories.map((m) => {
             const mood = MOODS[m.mood] || MOODS.peaceful;
             const starColor = STAR_COLORS[m.starColor] || STAR_COLORS.butter;
 
@@ -204,7 +284,11 @@ export const JournalView: React.FC<JournalViewProps> = ({
               <div
                 key={m.id}
                 onClick={() => onSelectMemory(m)}
-                className="group relative bg-[#ffffff] p-4 pt-6 rounded-2xl shadow-xs hover:shadow-xl transition-all duration-300 border border-[#ebd6c7] flex flex-col justify-between cursor-pointer"
+                className="group relative p-4 pt-6 rounded-2xl shadow-xs hover:shadow-xl transition-all duration-300 border flex flex-col justify-between cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--theme-bg-card)',
+                  borderColor: 'var(--theme-border-subtle)',
+                }}
               >
                 {/* Washi tape topper */}
                 <div
@@ -212,11 +296,17 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   style={{
                     backgroundColor: `${starColor.fill}cc`,
                   }}
-                ></div>
+                />
 
                 {/* Photo if present */}
                 {m.imageUrl && (
-                  <div className="w-full h-44 rounded-xl overflow-hidden bg-[#ffeadb] mb-3 border border-[#ebd6c7]">
+                  <div
+                    className="w-full h-44 rounded-xl overflow-hidden mb-3 border"
+                    style={{
+                      backgroundColor: 'var(--theme-bg-card-elevated)',
+                      borderColor: 'var(--theme-border-subtle)',
+                    }}
+                  >
                     <img
                       src={m.imageUrl}
                       alt={m.title}
@@ -233,22 +323,37 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     >
                       {mood.name} {mood.emoji}
                     </span>
-                    <span className="text-[11px] text-[#444841] font-medium">
+                    <span
+                      className="text-[11px] font-medium"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
                       {m.formattedDate}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-[18px] sm:text-[20px] font-semibold text-[#241910] leading-snug mt-1">
+                  <h3
+                    className="font-serif text-[18px] sm:text-[20px] font-semibold leading-snug mt-1"
+                    style={{ color: 'var(--theme-text-primary)' }}
+                  >
                     {m.title}
                   </h3>
 
-                  <p className="font-serif italic text-[14px] text-[#444841] line-clamp-3 leading-relaxed">
+                  <p
+                    className="font-serif italic text-[14px] line-clamp-3 leading-relaxed"
+                    style={{ color: 'var(--theme-text-secondary)' }}
+                  >
                     “{m.body}”
                   </p>
                 </div>
 
                 {/* Footer details */}
-                <div className="pt-3 mt-3 flex items-center justify-between text-[#444841] text-[12px] border-t border-[#ebd6c7]/60">
+                <div
+                  className="pt-3 mt-3 flex items-center justify-between text-[12px] border-t"
+                  style={{
+                    borderColor: 'var(--theme-border-subtle)',
+                    color: 'var(--theme-text-secondary)',
+                  }}
+                >
                   <span className="flex items-center gap-1.5">
                     <OrigamiStar colorId={m.starColor} size={18} rotation={10} />
                     <span className="text-[11px] font-medium">{starColor.name}</span>
@@ -260,12 +365,21 @@ export const JournalView: React.FC<JournalViewProps> = ({
                         e.stopPropagation();
                         onToggleFavorite(m.id);
                       }}
-                      className="text-[#7d5356] hover:scale-110 transition-transform"
+                      className="hover:scale-110 transition-transform"
+                      style={{ color: 'var(--theme-accent-warm)' }}
                       title={m.favorited ? 'Favorited' : 'Favorite'}
                     >
-                      <Heart className={`w-4 h-4 ${m.favorited ? 'fill-[#7d5356]' : ''}`} />
+                      <Heart
+                        className="w-4 h-4"
+                        style={{
+                          fill: m.favorited ? 'currentColor' : 'none',
+                        }}
+                      />
                     </button>
-                    <span className="text-[#55624f] font-semibold text-[12px] group-hover:underline">
+                    <span
+                      className="font-semibold text-[12px] group-hover:underline"
+                      style={{ color: 'var(--theme-primary-bg)' }}
+                    >
                       Read note →
                     </span>
                   </div>
@@ -285,16 +399,26 @@ export const JournalView: React.FC<JournalViewProps> = ({
               <div
                 key={m.id}
                 onClick={() => onSelectMemory(m)}
-                className="relative bg-[#ffffff] p-6 sm:p-8 rounded-2xl border border-[#ebd6c7] shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col md:flex-row gap-6 items-start"
+                className="relative p-6 sm:p-8 rounded-2xl border shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col md:flex-row gap-6 items-start"
+                style={{
+                  backgroundColor: 'var(--theme-bg-card)',
+                  borderColor: 'var(--theme-border-subtle)',
+                }}
               >
                 {/* Washi corner */}
                 <div
                   className="absolute -top-3 left-8 w-24 h-6 rounded-xs shadow-xs pointer-events-none washi-tape"
                   style={{ backgroundColor: `${starColor.fill}cc` }}
-                ></div>
+                />
 
                 {m.imageUrl && (
-                  <div className="w-full md:w-56 h-48 rounded-xl overflow-hidden bg-[#ffeadb] shrink-0 border border-[#ebd6c7]">
+                  <div
+                    className="w-full md:w-56 h-48 rounded-xl overflow-hidden shrink-0 border"
+                    style={{
+                      backgroundColor: 'var(--theme-bg-card-elevated)',
+                      borderColor: 'var(--theme-border-subtle)',
+                    }}
+                  >
                     <img src={m.imageUrl} alt={m.title} className="w-full h-full object-cover" />
                   </div>
                 )}
@@ -305,26 +429,47 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${mood.bgClass}`}>
                         {mood.name} {mood.emoji}
                       </span>
-                      <span className="text-[12px] text-[#444841]">
+                      <span
+                        className="text-[12px]"
+                        style={{ color: 'var(--theme-text-secondary)' }}
+                      >
                         {m.formattedDate} {m.time ? `• ${m.time}` : ''}
                       </span>
                       {m.location && (
-                        <span className="text-[11px] bg-[#fff1e8] text-[#715c1c] px-2 py-0.5 rounded-full">
+                        <span
+                          className="text-[11px] px-2 py-0.5 rounded-full"
+                          style={{
+                            backgroundColor: 'var(--theme-bg-card-elevated)',
+                            color: 'var(--theme-accent-warm)',
+                          }}
+                        >
                           📍 {m.location}
                         </span>
                       )}
                     </div>
 
-                    <h2 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#241910] mb-2">
+                    <h2
+                      className="font-serif text-[22px] sm:text-[24px] font-semibold mb-2"
+                      style={{ color: 'var(--theme-text-primary)' }}
+                    >
                       {m.title}
                     </h2>
 
-                    <p className="font-serif italic text-[16px] text-[#444841] leading-relaxed">
+                    <p
+                      className="font-serif italic text-[16px] leading-relaxed"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
                       “{m.body}”
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 mt-4 border-t border-[#ebd6c7]/50 text-[12px] text-[#444841]">
+                  <div
+                    className="flex items-center justify-between pt-4 mt-4 border-t text-[12px]"
+                    style={{
+                      borderColor: 'var(--theme-border-subtle)',
+                      color: 'var(--theme-text-secondary)',
+                    }}
+                  >
                     <span className="flex items-center gap-2">
                       <OrigamiStar colorId={m.starColor} size={22} rotation={12} />
                       <span>Origami Star #{m.starNumber} • {starColor.name}</span>
@@ -334,9 +479,13 @@ export const JournalView: React.FC<JournalViewProps> = ({
                         e.stopPropagation();
                         onToggleFavorite(m.id);
                       }}
-                      className="text-[#7d5356] flex items-center gap-1"
+                      className="flex items-center gap-1"
+                      style={{ color: 'var(--theme-accent-warm)' }}
                     >
-                      <Heart className={`w-4 h-4 ${m.favorited ? 'fill-[#7d5356]' : ''}`} />
+                      <Heart
+                        className="w-4 h-4"
+                        style={{ fill: m.favorited ? 'currentColor' : 'none' }}
+                      />
                       <span>{m.favorited ? 'In Favorites' : 'Save'}</span>
                     </button>
                   </div>

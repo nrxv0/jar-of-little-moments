@@ -38,21 +38,57 @@
 }
 
 :root {
-  color-scheme: light !important;
-  supported-color-schemes: light;
+  --theme-bg-main: #fff8f5;
+  --theme-bg-secondary: #fff1e8;
+  --theme-bg-card: #ffffff;
+  --theme-bg-card-elevated: #fae4d5;
+  --theme-bg-input: #ffffff;
+  --theme-border-subtle: #ebd6c7;
+  --theme-border-strong: #d5be99;
+  --theme-border-input: #ebd6c7;
+  --theme-text-primary: #241910;
+  --theme-text-secondary: #444841;
+  --theme-text-muted: #795153;
+  --theme-text-inverse: #ffffff;
+  --theme-primary-bg: #a9b7a0;
+  --theme-primary-hover: #55624f;
+  --theme-primary-text: #3c4836;
+  --theme-primary-container: #ffeadb;
+  --theme-primary-container-text: #241910;
+  --theme-accent-warm: #cab067;
+  --theme-accent-soft: #fdc7c9;
+  --theme-accent-badge-bg: #fde092;
+  --theme-accent-badge-text: #715c1c;
+  --theme-accent-badge-border: #ebd6c7;
+  --theme-nav-bg: #fff8f5;
+  --theme-nav-border: #ebd6c7;
+  --theme-nav-active-bg: #ffeadb;
+  --theme-nav-active-text: #241910;
+  --theme-nav-inactive-text: #444841;
+  --theme-nav-inactive-hover-bg: #fae4d5;
+  --theme-nav-inactive-hover-text: #241910;
+  --theme-washi-bg: #fae4d5;
+  --theme-washi-border: #ebd6c7;
+  --theme-washi-text: #241910;
+  --theme-washi-heart: #715c1c;
+  --theme-jar-shelf: #ebd6c7;
+  --theme-jar-shelf-border: #d9ccba;
+  --theme-focus-ring: #cab067;
+  --theme-selection-bg: #fdc7c9;
+  --theme-selection-text: #301215;
+  --theme-dot-pattern: #eadbc9;
 }
 
 html {
-  background-color: #fff8f5 !important;
-  color-scheme: light !important;
+  background-color: var(--theme-bg-main);
   -webkit-text-size-adjust: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #fff8f5 !important;
-  color: #241910;
-  color-scheme: light !important;
+  background-color: var(--theme-bg-main);
+  color: var(--theme-text-primary);
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -60,15 +96,12 @@ body {
   padding: 0;
   min-height: 100vh;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Prevent Android Chrome Force-Dark mode from inverting & rapidly blinking with black */
-@media (prefers-color-scheme: dark) {
-  :root, html, body, #root {
-    color-scheme: light !important;
-    background-color: #fff8f5 !important;
-    color: #241910 !important;
-  }
+::selection {
+  background-color: var(--theme-selection-bg);
+  color: var(--theme-selection-text);
 }
 
 .font-serif {
@@ -79,11 +112,12 @@ body {
   font-family: var(--font-script);
 }
 
-/* Tactile paper texture backdrop - clean integer 1px dot pattern to prevent Android GPU rasterization thrashing */
+/* Tactile paper texture backdrop - clean integer 1px dot pattern that adapts to current theme */
 .paper-texture {
-  background-color: #fff8f5;
-  background-image: radial-gradient(#eadbc9 1px, transparent 1px);
+  background-color: var(--theme-bg-main);
+  background-image: radial-gradient(var(--theme-dot-pattern) 1px, transparent 1px);
   background-size: 24px 24px;
+  transition: background-color 0.3s ease;
 }
 
 /* Washi tape edge effect */
@@ -139,12 +173,12 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #fff8f5;
+  background: var(--theme-bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: #ebd6c7;
+  background: var(--theme-border-subtle);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d9ccba;
+  background: var(--theme-border-strong);
 }

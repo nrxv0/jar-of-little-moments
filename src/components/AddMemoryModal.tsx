@@ -107,18 +107,30 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#241910]/45 backdrop-blur-sm overflow-y-auto animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto animate-in fade-in"
       onClick={onClose}
     >
       <div
-        className={`relative w-full max-w-2xl bg-[#ffffff] rounded-2xl shadow-2xl p-6 sm:p-8 my-8 border border-[#ebd6c7] transition-all duration-300 ${
+        className={`relative w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-8 my-8 border transition-all duration-300 ${
           isFolding ? 'scale-90 opacity-80' : 'scale-100 opacity-100'
         }`}
+        style={{
+          backgroundColor: 'var(--theme-bg-card)',
+          borderColor: 'var(--theme-border-subtle)',
+          color: 'var(--theme-text-primary)',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Washi tape strip on top */}
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-44 h-7 bg-[#d9e7ce]/90 backdrop-blur-xs rounded-xs shadow-xs flex items-center justify-center rotate-[-1deg] pointer-events-none washi-tape border border-[#bdcbb3]/70">
-          <span className="text-[11px] font-semibold text-[#3e4a38] tracking-widest uppercase">
+        <div
+          className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-44 h-7 backdrop-blur-xs rounded-xs shadow-xs flex items-center justify-center rotate-[-1deg] pointer-events-none washi-tape border"
+          style={{
+            backgroundColor: 'var(--theme-washi-bg)',
+            borderColor: 'var(--theme-washi-border)',
+            color: 'var(--theme-washi-text)',
+          }}
+        >
+          <span className="text-[11px] font-semibold tracking-widest uppercase">
             ✧ fold a lucky star
           </span>
         </div>
@@ -126,21 +138,38 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#fae4d5] hover:bg-[#f4dfcf] text-[#444841] flex items-center justify-center transition-transform hover:rotate-90"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center transition-transform hover:rotate-90 border"
+          style={{
+            backgroundColor: 'var(--theme-bg-secondary)',
+            borderColor: 'var(--theme-border-subtle)',
+            color: 'var(--theme-text-secondary)',
+          }}
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
         <div className="flex items-center gap-3 mb-5 pt-1">
-          <div className="w-12 h-12 rounded-full bg-[#fde092]/40 flex items-center justify-center text-[#715c1c] shadow-xs">
+          <div
+            className="w-12 h-12 rounded-full flex items-center justify-center shadow-xs border"
+            style={{
+              backgroundColor: 'var(--theme-bg-card-elevated)',
+              borderColor: 'var(--theme-border-subtle)',
+            }}
+          >
             <OrigamiStar colorId={selectedColor} size={32} rotation={12} />
           </div>
           <div>
-            <h2 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#241910] leading-tight">
+            <h2
+              className="font-serif text-[22px] sm:text-[24px] font-semibold leading-tight"
+              style={{ color: 'var(--theme-text-primary)' }}
+            >
               Tuck Away a Gentle Memory
             </h2>
-            <p className="text-[13px] text-[#444841]">
+            <p
+              className="text-[13px]"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               Fold this moment into Star #{totalCurrentStars + 1} and drop it softly into your jar.
             </p>
           </div>
@@ -149,7 +178,10 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
         <form onSubmit={handleFoldAndSave} className="flex flex-col gap-5">
           {/* Paper Color Strip Selector */}
           <div>
-            <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-2">
+            <label
+              className="block text-[12px] font-semibold uppercase tracking-wider mb-2"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               Choose Origami Paper Color
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -163,18 +195,29 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                       playFoldSound();
                       setSelectedColor(star.id);
                     }}
-                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all ${
-                      isSelected
-                        ? 'border-[#715c1c] bg-[#fff1e8] shadow-xs ring-2 ring-[#cab067]/40'
-                        : 'border-[#ebd6c7]/60 hover:bg-[#fff8f5]'
-                    }`}
+                    className="flex items-center gap-2 p-2 rounded-xl border text-left transition-all"
+                    style={{
+                      backgroundColor: isSelected
+                        ? 'var(--theme-bg-card-elevated)'
+                        : 'var(--theme-bg-secondary)',
+                      borderColor: isSelected
+                        ? 'var(--theme-primary-bg)'
+                        : 'var(--theme-border-subtle)',
+                      boxShadow: isSelected ? '0 0 0 2px var(--theme-focus-ring)' : 'none',
+                    }}
                   >
                     <OrigamiStar colorId={star.id} size={22} rotation={10} />
                     <div className="overflow-hidden">
-                      <div className="text-[12px] font-semibold text-[#241910] truncate">
+                      <div
+                        className="text-[12px] font-semibold truncate"
+                        style={{ color: 'var(--theme-text-primary)' }}
+                      >
                         {star.name.replace(' Star', '')}
                       </div>
-                      <div className="text-[10px] text-[#444841] truncate">
+                      <div
+                        className="text-[10px] truncate"
+                        style={{ color: 'var(--theme-text-secondary)' }}
+                      >
                         {star.meaning.split(',')[0]}
                       </div>
                     </div>
@@ -186,7 +229,10 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
 
           {/* Mood Pill Selector */}
           <div>
-            <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-2">
+            <label
+              className="block text-[12px] font-semibold uppercase tracking-wider mb-2"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               How did this moment feel?
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -199,9 +245,18 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                     onClick={() => setSelectedMood(m.id)}
                     className={`px-3 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5 transition-all ${
                       isSelected
-                        ? `${m.bgClass} ring-2 ring-[#7d5356]/40 shadow-xs scale-105`
-                        : 'bg-[#fff1e8] text-[#444841] hover:bg-[#fae4d5]'
+                        ? `${m.bgClass} ring-2 ring-[var(--theme-accent-warm)] shadow-xs scale-105`
+                        : 'border'
                     }`}
+                    style={
+                      !isSelected
+                        ? {
+                            backgroundColor: 'var(--theme-bg-secondary)',
+                            borderColor: 'var(--theme-border-subtle)',
+                            color: 'var(--theme-text-secondary)',
+                          }
+                        : undefined
+                    }
                   >
                     <span>{m.emoji}</span>
                     <span>{m.name}</span>
@@ -214,7 +269,10 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
           {/* Title & Body Inputs */}
           <div className="flex flex-col gap-3">
             <div>
-              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+              <label
+                className="block text-[12px] font-semibold uppercase tracking-wider mb-1"
+                style={{ color: 'var(--theme-text-secondary)' }}
+              >
                 Memory Title
               </label>
               <input
@@ -223,12 +281,20 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Steaming mug by the misty bay window..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[15px] focus:outline-none focus:border-[#55624f] focus:ring-2 focus:ring-[#55624f]/20 shadow-inner"
+                className="w-full px-3.5 py-2.5 rounded-xl border text-[15px] focus:outline-none transition-colors"
+                style={{
+                  backgroundColor: 'var(--theme-bg-input)',
+                  borderColor: 'var(--theme-border-input)',
+                  color: 'var(--theme-text-primary)',
+                }}
               />
             </div>
 
             <div>
-              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+              <label
+                className="block text-[12px] font-semibold uppercase tracking-wider mb-1"
+                style={{ color: 'var(--theme-text-secondary)' }}
+              >
                 The Story / What made you smile?
               </label>
               <textarea
@@ -237,7 +303,12 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder="Write the little sights, warm aromas, kind words, or quiet feelings you want to remember forever..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[15px] focus:outline-none focus:border-[#55624f] focus:ring-2 focus:ring-[#55624f]/20 shadow-inner resize-none font-serif italic"
+                className="w-full px-3.5 py-2.5 rounded-xl border text-[15px] focus:outline-none resize-none font-serif italic transition-colors"
+                style={{
+                  backgroundColor: 'var(--theme-bg-input)',
+                  borderColor: 'var(--theme-border-input)',
+                  color: 'var(--theme-text-primary)',
+                }}
               ></textarea>
             </div>
           </div>
@@ -245,29 +316,48 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
           {/* Location & Collection */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+              <label
+                className="block text-[12px] font-semibold uppercase tracking-wider mb-1"
+                style={{ color: 'var(--theme-text-secondary)' }}
+              >
                 Where did this take place? (Optional)
               </label>
               <div className="relative">
-                <MapPin className="absolute left-3 top-2.5 text-[#444841] w-4 h-4" />
+                <MapPin
+                  className="absolute left-3 top-2.5 w-4 h-4"
+                  style={{ color: 'var(--theme-text-secondary)' }}
+                />
                 <input
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Attic balcony, Park bench"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[13px] focus:outline-none focus:border-[#55624f]"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border text-[13px] focus:outline-none transition-colors"
+                  style={{
+                    backgroundColor: 'var(--theme-bg-input)',
+                    borderColor: 'var(--theme-border-input)',
+                    color: 'var(--theme-text-primary)',
+                  }}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-1">
+              <label
+                className="block text-[12px] font-semibold uppercase tracking-wider mb-1"
+                style={{ color: 'var(--theme-text-secondary)' }}
+              >
                 Scrapbook Collection
               </label>
               <select
                 value={selectedCollection}
                 onChange={(e) => setSelectedCollection(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[13px] focus:outline-none focus:border-[#55624f]"
+                className="w-full px-3 py-2 rounded-xl border text-[13px] focus:outline-none transition-colors"
+                style={{
+                  backgroundColor: 'var(--theme-bg-input)',
+                  borderColor: 'var(--theme-border-input)',
+                  color: 'var(--theme-text-primary)',
+                }}
               >
                 {collections.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -281,7 +371,10 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
 
           {/* Aesthetic Polaroid Photo Selector */}
           <div>
-            <label className="block text-[12px] font-semibold text-[#444841] uppercase tracking-wider mb-2">
+            <label
+              className="block text-[12px] font-semibold uppercase tracking-wider mb-2"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               Attach a Polaroid Memory Photo
             </label>
             <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -291,15 +384,23 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                   <div
                     key={i}
                     onClick={() => setSelectedPhoto(photo.url)}
-                    className={`relative w-20 h-20 rounded-lg overflow-hidden shrink-0 cursor-pointer border-2 transition-all ${
-                      isSelected
-                        ? 'border-[#55624f] scale-105 shadow-md ring-2 ring-[#a9b7a0]'
-                        : 'border-[#ebd6c7] opacity-70 hover:opacity-100'
-                    }`}
+                    className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 cursor-pointer border-2 transition-all"
+                    style={{
+                      borderColor: isSelected
+                        ? 'var(--theme-primary-bg)'
+                        : 'var(--theme-border-subtle)',
+                      boxShadow: isSelected ? '0 0 0 2px var(--theme-focus-ring)' : 'none',
+                    }}
                   >
                     <img src={photo.url} alt={photo.title} className="w-full h-full object-cover" />
                     {isSelected && (
-                      <span className="absolute top-1 right-1 bg-[#55624f] text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px]">
+                      <span
+                        className="absolute top-1 right-1 rounded-full w-4 h-4 flex items-center justify-center text-[10px]"
+                        style={{
+                          backgroundColor: 'var(--theme-primary-bg)',
+                          color: 'var(--theme-primary-text)',
+                        }}
+                      >
                         ✓
                       </span>
                     )}
@@ -308,9 +409,16 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
               })}
 
               {/* Upload Custom photo button */}
-              <label className="relative w-20 h-20 rounded-lg shrink-0 border-2 border-dashed border-[#cab067] bg-[#fff8f5] hover:bg-[#ffeadb] cursor-pointer flex flex-col items-center justify-center text-center p-1 transition-colors">
-                <ImagePlus className="w-5 h-5 text-[#715c1c]" />
-                <span className="text-[10px] text-[#715c1c] font-semibold leading-tight mt-0.5">Upload</span>
+              <label
+                className="relative w-20 h-20 rounded-lg shrink-0 border-2 border-dashed cursor-pointer flex flex-col items-center justify-center text-center p-1 transition-colors"
+                style={{
+                  backgroundColor: 'var(--theme-bg-secondary)',
+                  borderColor: 'var(--theme-border-strong)',
+                  color: 'var(--theme-accent-warm)',
+                }}
+              >
+                <ImagePlus className="w-5 h-5" />
+                <span className="text-[10px] font-semibold leading-tight mt-0.5">Upload</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -322,11 +430,19 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
           </div>
 
           {/* Submit Actions */}
-          <div className="flex items-center justify-between pt-3 border-t border-[#ebd6c7]/60">
+          <div
+            className="flex items-center justify-between pt-3 border-t"
+            style={{ borderColor: 'var(--theme-border-subtle)' }}
+          >
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-full bg-[#ffeadb] text-[#444841] text-[13px] font-semibold hover:bg-[#fae4d5] transition-colors"
+              className="px-4 py-2 rounded-full text-[13px] font-semibold transition-colors border"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+                color: 'var(--theme-text-secondary)',
+              }}
             >
               Cancel
             </button>
@@ -334,7 +450,11 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
             <button
               type="submit"
               disabled={isFolding}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 disabled:opacity-50"
+              style={{
+                backgroundColor: 'var(--theme-primary-bg)',
+                color: 'var(--theme-primary-text)',
+              }}
             >
               {isFolding ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

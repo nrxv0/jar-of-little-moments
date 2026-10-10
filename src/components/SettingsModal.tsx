@@ -208,24 +208,40 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#241910]/40 backdrop-blur-sm animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-[#ffffff] rounded-2xl shadow-2xl p-5 sm:p-7 border border-[#ebd6c7] flex flex-col gap-5"
+        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl p-5 sm:p-7 border flex flex-col gap-5 transition-colors duration-300"
+        style={{
+          backgroundColor: 'var(--theme-bg-card)',
+          borderColor: 'var(--theme-border-subtle)',
+          color: 'var(--theme-text-primary)',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#ebd6c7]/60 pb-3">
+        <div
+          className="flex items-center justify-between border-b pb-3"
+          style={{ borderColor: 'var(--theme-border-subtle)' }}
+        >
           <div className="flex items-center gap-2">
-            <Flower2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#715c1c]" />
-            <h2 className="font-serif text-[20px] sm:text-[22px] font-semibold text-[#241910]">
+            <Flower2 className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: 'var(--theme-accent-warm)' }} />
+            <h2
+              className="font-serif text-[20px] sm:text-[22px] font-semibold"
+              style={{ color: 'var(--theme-text-primary)' }}
+            >
               Settings
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#fae4d5] hover:bg-[#f4dfcf] flex items-center justify-center text-[#444841] transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center transition-colors border"
+            style={{
+              backgroundColor: 'var(--theme-bg-secondary)',
+              borderColor: 'var(--theme-border-subtle)',
+              color: 'var(--theme-text-secondary)',
+            }}
             title="Close Settings"
           >
             <X className="w-4 h-4" />
@@ -233,18 +249,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* 1. PERSONALIZE YOUR JAR SECTION */}
-        <div className="flex flex-col gap-4 p-4 rounded-2xl bg-[#fff8f5] border border-[#ebd6c7]">
+        <div
+          className="flex flex-col gap-4 p-4 rounded-2xl border transition-colors duration-300"
+          style={{
+            backgroundColor: 'var(--theme-bg-secondary)',
+            borderColor: 'var(--theme-border-subtle)',
+          }}
+        >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#715c1c]" />
-              <span className="text-[13px] font-semibold text-[#241910] uppercase tracking-wider">
+              <Sparkles className="w-4 h-4" style={{ color: 'var(--theme-accent-warm)' }} />
+              <span
+                className="text-[13px] font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
                 Personalize Your Jar
               </span>
             </div>
             <button
               type="button"
               onClick={handleResetPersonalization}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7d5356] hover:text-[#241910] hover:underline transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold hover:underline transition-colors"
+              style={{ color: 'var(--theme-text-muted)' }}
               title="Reset name, lighting, and palette to defaults"
             >
               <RotateCcw className="w-3 h-3" />
@@ -256,7 +282,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div>
             <label
               htmlFor="custom-jar-name-input"
-              className="block text-[12px] font-semibold text-[#444841] mb-1"
+              className="block text-[12px] font-semibold mb-1"
+              style={{ color: 'var(--theme-text-secondary)' }}
             >
               Jar Name
             </label>
@@ -269,7 +296,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onChange={(e) => handleJarNameChange(e.target.value)}
                 onBlur={handleJarNameBlur}
                 placeholder="My Little Moments"
-                className="flex-1 px-3 py-2 rounded-xl text-[13px] bg-white border border-[#ebd6c7] text-[#241910] placeholder:text-[#444841]/50 focus:outline-none focus:ring-2 focus:ring-[#cab067]"
+                className="flex-1 px-3 py-2 rounded-xl text-[13px] border focus:outline-none transition-colors"
+                style={{
+                  backgroundColor: 'var(--theme-bg-input)',
+                  borderColor: 'var(--theme-border-input)',
+                  color: 'var(--theme-text-primary)',
+                }}
               />
               {jarNameInput !== 'My Little Moments' && (
                 <button
@@ -281,21 +313,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       jarName: 'My Little Moments',
                     });
                   }}
-                  className="px-2.5 py-1.5 rounded-lg bg-white border border-[#ebd6c7] text-[11px] font-semibold text-[#715c1c] hover:bg-[#ffeadb] transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors"
+                  style={{
+                    backgroundColor: 'var(--theme-bg-card)',
+                    borderColor: 'var(--theme-border-subtle)',
+                    color: 'var(--theme-text-primary)',
+                  }}
                   title="Restore default jar name"
                 >
                   Default
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-[#444841] mt-1 italic">
+            <p
+              className="text-[11px] mt-1 italic"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               Displayed on the jar label and home screen. Default: My Little Moments
             </p>
           </div>
 
           {/* B. Jar Lighting & Atmosphere */}
           <div>
-            <label className="block text-[12px] font-semibold text-[#444841] mb-1.5">
+            <label
+              className="block text-[12px] font-semibold mb-1.5"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               Jar Lighting & Atmosphere
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -307,32 +350,49 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => handleSelectAtmosphere(opt.id)}
-                    className={`flex flex-col items-start p-2.5 rounded-xl border text-left transition-all ${
-                      isSelected
-                        ? 'bg-white border-[#715c1c] shadow-sm ring-2 ring-[#cab067]'
-                        : 'bg-white/80 border-[#ebd6c7] hover:bg-white hover:border-[#cab067]/60'
-                    }`}
+                    className="flex flex-col items-start p-2.5 rounded-xl border text-left transition-all"
+                    style={{
+                      backgroundColor: isSelected
+                        ? 'var(--theme-bg-card)'
+                        : 'var(--theme-bg-card-elevated)',
+                      borderColor: isSelected
+                        ? 'var(--theme-primary-bg)'
+                        : 'var(--theme-border-subtle)',
+                      boxShadow: isSelected ? '0 0 0 2px var(--theme-focus-ring)' : 'none',
+                    }}
                   >
                     <div className="flex items-center justify-between w-full mb-1">
                       <div className="flex items-center gap-1.5">
                         <IconComponent
-                          className={`w-3.5 h-3.5 ${
-                            isSelected ? 'text-[#715c1c]' : 'text-[#444841]'
-                          }`}
+                          className="w-3.5 h-3.5"
+                          style={{
+                            color: isSelected
+                              ? 'var(--theme-accent-warm)'
+                              : 'var(--theme-text-secondary)',
+                          }}
                         />
                         <span
-                          className={`text-[12px] font-semibold ${
-                            isSelected ? 'text-[#241910]' : 'text-[#444841]'
-                          }`}
+                          className="text-[12px] font-semibold"
+                          style={{
+                            color: isSelected
+                              ? 'var(--theme-text-primary)'
+                              : 'var(--theme-text-secondary)',
+                          }}
                         >
                           {opt.label}
                         </span>
                       </div>
                       {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-[#715c1c]" />
+                        <Check
+                          className="w-3.5 h-3.5"
+                          style={{ color: 'var(--theme-accent-warm)' }}
+                        />
                       )}
                     </div>
-                    <span className="text-[10px] text-[#444841] leading-tight">
+                    <span
+                      className="text-[10px] leading-tight"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
                       {opt.desc}
                     </span>
                   </button>
@@ -343,8 +403,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* C. Preferred Accent Color Palette */}
           <div>
-            <label className="block text-[12px] font-semibold text-[#444841] mb-1.5">
-              Preferred Color Palette
+            <label
+              className="block text-[12px] font-semibold mb-1.5"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              Preferred Color Palette (Whole Sanctuary)
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {paletteKeys.map((key) => {
@@ -355,15 +418,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     key={key}
                     type="button"
                     onClick={() => handleSelectPalette(key)}
-                    className={`flex flex-col items-center p-2 rounded-xl border text-center transition-all ${
-                      isSelected
-                        ? 'bg-white border-[#715c1c] shadow-sm ring-2 ring-[#cab067]'
-                        : 'bg-white/80 border-[#ebd6c7] hover:bg-white hover:border-[#cab067]/60'
-                    }`}
+                    className="flex flex-col items-center p-2 rounded-xl border text-center transition-all"
+                    style={{
+                      backgroundColor: isSelected
+                        ? 'var(--theme-bg-card)'
+                        : 'var(--theme-bg-card-elevated)',
+                      borderColor: isSelected
+                        ? 'var(--theme-primary-bg)'
+                        : 'var(--theme-border-subtle)',
+                      boxShadow: isSelected ? '0 0 0 2px var(--theme-focus-ring)' : 'none',
+                    }}
                   >
                     {/* Visual Color Swatch */}
                     <div
-                      className="w-7 h-7 rounded-full border border-black/10 shadow-xs flex items-center justify-center mb-1.5 relative overflow-hidden shrink-0"
+                      className="w-7 h-7 rounded-full border border-black/15 shadow-xs flex items-center justify-center mb-1.5 relative overflow-hidden shrink-0"
                       style={{ backgroundColor: pal.primarySwatch }}
                     >
                       <div
@@ -374,7 +442,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         <Check className="w-3.5 h-3.5 text-[#241910] relative z-10 drop-shadow-xs" />
                       )}
                     </div>
-                    <span className="text-[11px] font-semibold text-[#241910] leading-tight">
+                    <span
+                      className="text-[11px] font-semibold leading-tight"
+                      style={{
+                        color: isSelected
+                          ? 'var(--theme-text-primary)'
+                          : 'var(--theme-text-secondary)',
+                      }}
+                    >
                       {pal.name}
                     </span>
                   </button>
@@ -385,12 +460,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* 2. Audio preferences */}
-        <div className="flex items-center justify-between bg-[#fff8f5] p-3.5 rounded-xl border border-[#ebd6c7]">
+        <div
+          className="flex items-center justify-between p-3.5 rounded-xl border transition-colors"
+          style={{
+            backgroundColor: 'var(--theme-bg-secondary)',
+            borderColor: 'var(--theme-border-subtle)',
+          }}
+        >
           <div>
-            <div className="text-[13px] font-semibold text-[#241910]">
+            <div
+              className="text-[13px] font-semibold"
+              style={{ color: 'var(--theme-text-primary)' }}
+            >
               Gentle Audio & Chimes
             </div>
-            <div className="text-[11px] text-[#444841]">
+            <div
+              className="text-[11px]"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               Acoustic celesta chimes, glass jar clinks, and paper rustles.
             </div>
           </div>
@@ -398,26 +485,40 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             type="checkbox"
             checked={sound}
             onChange={(e) => handleToggleSound(e.target.checked)}
-            className="w-5 h-5 accent-[#55624f] cursor-pointer"
+            className="w-5 h-5 cursor-pointer"
+            style={{ accentColor: 'var(--theme-primary-bg)' }}
           />
         </div>
 
         {/* 3. Export / Backup options */}
         <div className="flex flex-col gap-2">
-          <label className="text-[12px] font-semibold text-[#444841] uppercase tracking-wider">
+          <label
+            className="text-[12px] font-semibold uppercase tracking-wider"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
             Export Your Memories
           </label>
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={handleExportJson}
-              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fae4d5] text-[#241910] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+                color: 'var(--theme-text-primary)',
+              }}
             >
               <Download className="w-4 h-4" />
               <span>Export as JSON</span>
             </button>
             <button
               onClick={handleExportText}
-              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fae4d5] text-[#241910] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+                color: 'var(--theme-text-primary)',
+              }}
             >
               <FileText className="w-4 h-4" />
               <span>Export as Text</span>
@@ -427,10 +528,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
         {/* 4. Restore / Import */}
         <div>
-          <label className="text-[12px] font-semibold text-[#444841] uppercase tracking-wider block mb-1">
+          <label
+            className="text-[12px] font-semibold uppercase tracking-wider block mb-1"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
             Restore Backup
           </label>
-          <label className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-dashed border-[#cab067] bg-[#fff8f5] hover:bg-[#ffeadb] text-[#715c1c] text-[13px] font-semibold cursor-pointer transition-colors">
+          <label
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed text-[13px] font-semibold cursor-pointer transition-colors"
+            style={{
+              backgroundColor: 'var(--theme-bg-secondary)',
+              borderColor: 'var(--theme-border-strong)',
+              color: 'var(--theme-accent-warm)',
+            }}
+          >
             <Upload className="w-4 h-4" />
             <span>Upload Backup JSON File</span>
             <input
@@ -442,17 +553,69 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </label>
         </div>
 
-        {/* 5. Jar & Collection Management */}
-        <div className="flex flex-col gap-2 pt-2 border-t border-[#ebd6c7]/60">
-          <label className="text-[12px] font-semibold text-[#795153] uppercase tracking-wider">
-            Jar & Collection Management
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {/* 5. Jar & Memory Management */}
+        <div
+          className="flex flex-col gap-3 pt-3 border-t"
+          style={{ borderColor: 'var(--theme-border-subtle)' }}
+        >
+          <div className="flex items-center justify-between">
+            <label
+              className="text-[12px] font-semibold uppercase tracking-wider flex items-center gap-1.5"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              <Trash2 className="w-3.5 h-3.5" style={{ color: 'var(--theme-text-muted)' }} />
+              <span>Jar & Memory Management</span>
+            </label>
+            <span
+              className="text-[11px] font-medium"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {memories.length} {memories.length === 1 ? 'star' : 'stars'} in jar
+            </span>
+          </div>
+
+          {/* Empty the Jar Main Card */}
+          <div
+            className="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors"
+            style={{
+              backgroundColor: 'var(--theme-bg-card-elevated)',
+              borderColor: 'var(--theme-border-subtle)',
+            }}
+          >
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2">
+                <span
+                  className="text-[13px] font-semibold"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
+                  Empty the Jar
+                </span>
+                <span
+                  className="px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                  style={{
+                    backgroundColor: 'var(--theme-accent-badge-bg)',
+                    borderColor: 'var(--theme-accent-badge-border)',
+                    color: 'var(--theme-accent-badge-text)',
+                  }}
+                >
+                  {memories.length === 0 ? 'Empty' : `${memories.length} folded stars`}
+                </span>
+              </div>
+              <p
+                className="text-[12px] mt-0.5 leading-snug"
+                style={{ color: 'var(--theme-text-secondary)' }}
+              >
+                Permanently clears all folded stars from your jar so you can start fresh. Your custom collections will be preserved.
+              </p>
+            </div>
+
             <button
+              type="button"
+              disabled={memories.length === 0}
               onClick={() => {
                 if (
                   window.confirm(
-                    'Are you sure you want to empty the jar?\n\nAll saved memories and folded stars will be permanently deleted. Your scrapbook collections will be preserved.'
+                    `Are you sure you want to empty the jar?\n\nAll ${memories.length} saved memories and folded stars will be permanently deleted. Your scrapbook collections will be preserved.`
                   )
                 ) {
                   onEmptyJar();
@@ -462,10 +625,48 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   onClose();
                 }
               }}
-              className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fdc7c9]/50 text-[#795153] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+              className="shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[12px] font-semibold border transition-all"
+              style={{
+                backgroundColor:
+                  memories.length === 0
+                    ? 'var(--theme-bg-secondary)'
+                    : 'var(--theme-primary-container)',
+                color:
+                  memories.length === 0
+                    ? 'var(--theme-text-muted)'
+                    : 'var(--theme-primary-container-text)',
+                borderColor: 'var(--theme-border-subtle)',
+                opacity: memories.length === 0 ? 0.6 : 1,
+                cursor: memories.length === 0 ? 'not-allowed' : 'pointer',
+              }}
             >
-              <Trash2 className="w-4 h-4 text-[#795153]" />
-              <span>Empty the Jar</span>
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>{memories.length === 0 ? 'Jar Is Empty' : 'Empty the Jar'}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Reset all memories to the starter sample blessings (1 per collection)?'
+                  )
+                ) {
+                  onResetDefaults();
+                  alert('Restored starter memories.');
+                  onClose();
+                }
+              }}
+              className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-[12px] font-semibold border transition-colors"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+                color: 'var(--theme-text-primary)',
+              }}
+            >
+              <RotateCcw className="w-3.5 h-3.5" style={{ color: 'var(--theme-accent-warm)' }} />
+              <span>Restore Starter Stars</span>
             </button>
 
             <button
@@ -480,35 +681,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   onClose();
                 }
               }}
-              className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fdc7c9]/50 text-[#795153] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+              className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-[12px] font-semibold border transition-colors"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+                color: 'var(--theme-text-muted)',
+              }}
             >
-              <FolderX className="w-4 h-4 text-[#795153]" />
+              <FolderX className="w-3.5 h-3.5" />
               <span>Delete All Collections</span>
             </button>
           </div>
         </div>
 
         {/* 6. Footer Reset / Done */}
-        <div className="pt-2 border-t border-[#ebd6c7]/60 flex items-center justify-between">
-          <button
-            onClick={() => {
-              if (
-                window.confirm(
-                  'Reset all memories to the starter sample blessings (1 per collection)?'
-                )
-              ) {
-                onResetDefaults();
-                alert('Restored starter memories.');
-                onClose();
-              }
-            }}
-            className="text-[12px] text-[#7d5356] hover:underline"
+        <div
+          className="pt-2 border-t flex items-center justify-between"
+          style={{ borderColor: 'var(--theme-border-subtle)' }}
+        >
+          <span
+            className="text-[11px]"
+            style={{ color: 'var(--theme-text-secondary)' }}
           >
-            Reset to starter stars (1 per collection)
-          </button>
+            Little Moments • Offline-first sanctuary
+          </span>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-full bg-[#55624f] text-[#ffffff] text-[13px] font-semibold hover:bg-[#3e4a38] transition-colors shadow-xs"
+            className="px-5 py-2 rounded-full text-[13px] font-semibold transition-colors shadow-xs"
+            style={{
+              backgroundColor: 'var(--theme-primary-bg)',
+              color: 'var(--theme-primary-text)',
+            }}
           >
             Done
           </button>

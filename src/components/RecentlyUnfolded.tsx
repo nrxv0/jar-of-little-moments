@@ -30,14 +30,18 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Pin className="w-5 h-5 text-[#7d5356]" />
-          <h2 className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#241910] tracking-tight">
+          <Pin className="w-5 h-5" style={{ color: 'var(--theme-accent-warm)' }} />
+          <h2
+            className="font-serif text-[22px] sm:text-[24px] font-semibold tracking-tight transition-colors duration-300"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
             Recently Unfolded Blessings
           </h2>
         </div>
         <button
           onClick={onExploreCollections}
-          className="text-[13px] font-semibold text-[#7d5356] hover:text-[#241910] flex items-center gap-1 transition-colors"
+          className="text-[13px] font-semibold flex items-center gap-1 transition-opacity opacity-85 hover:opacity-100"
+          style={{ color: 'var(--theme-accent-warm)' }}
         >
           <span>Explore All Collections</span>
           <ChevronRight className="w-4 h-4" />
@@ -45,12 +49,24 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
       </div>
 
       {recentCards.length === 0 ? (
-        <div className="bg-[#ffffff] rounded-2xl p-8 text-center border border-[#ebd6c7] flex flex-col items-center">
-          <Sparkles className="w-8 h-8 text-[#cab067] mb-2" />
-          <p className="font-serif text-[18px] font-semibold text-[#241910] mb-1">
+        <div
+          className="rounded-2xl p-8 text-center border flex flex-col items-center transition-colors duration-300"
+          style={{
+            backgroundColor: 'var(--theme-bg-card)',
+            borderColor: 'var(--theme-border-subtle)',
+          }}
+        >
+          <Sparkles className="w-8 h-8 mb-2" style={{ color: 'var(--theme-accent-warm)' }} />
+          <p
+            className="font-serif text-[18px] font-semibold mb-1"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
             No folded stars yet
           </p>
-          <p className="text-[13px] text-[#444841] max-w-sm mb-1">
+          <p
+            className="text-[13px] max-w-sm mb-1"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
             Tuck away today's tender moments and watch your sanctuary fill with folded blessings.
           </p>
         </div>
@@ -59,7 +75,6 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
           {recentCards.map((memory, index) => {
           const mood = MOODS[memory.mood] || MOODS.peaceful;
           const starColor = STAR_COLORS[memory.starColor] || STAR_COLORS.butter;
-          const washiClass = washiTapes[index % washiTapes.length];
           const rotateClass = rotations[index % rotations.length];
 
           // Format short date (e.g. "Oct 22")
@@ -71,15 +86,29 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
             <div
               key={memory.id}
               onClick={() => onSelectMemory(memory)}
-              className={`group relative bg-[#ffffff] p-4 pt-5 rounded-2xl shadow-xs hover:shadow-xl transition-all duration-300 transform ${rotateClass} hover:rotate-0 flex flex-col justify-between cursor-pointer border border-[#ebd6c7]/70`}
+              className={`group relative p-4 pt-5 rounded-2xl shadow-xs hover:shadow-xl transition-all duration-300 transform ${rotateClass} hover:rotate-0 flex flex-col justify-between cursor-pointer border`}
+              style={{
+                backgroundColor: 'var(--theme-bg-card)',
+                borderColor: 'var(--theme-border-subtle)',
+              }}
             >
               {/* Washi tape at top */}
               <div
-                className={`absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 ${washiClass} rounded-xs shadow-xs pointer-events-none washi-tape border border-black/5`}
-              ></div>
+                className="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 rounded-xs shadow-xs pointer-events-none washi-tape border"
+                style={{
+                  backgroundColor: 'var(--theme-washi-bg)',
+                  borderColor: 'var(--theme-washi-border)',
+                }}
+              />
 
               {/* Photo snippet */}
-              <div className="w-full h-44 rounded-xl overflow-hidden bg-[#ffeadb] mb-3.5 border border-[#ebd6c7]/60">
+              <div
+                className="w-full h-44 rounded-xl overflow-hidden mb-3.5 border transition-colors"
+                style={{
+                  backgroundColor: 'var(--theme-bg-card-elevated)',
+                  borderColor: 'var(--theme-border-subtle)',
+                }}
+              >
                 {memory.imageUrl ? (
                   <img
                     src={memory.imageUrl}
@@ -92,16 +121,20 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
                       const parent = target.parentElement;
                       if (parent && !parent.querySelector('.fallback-placeholder')) {
                         const fallback = document.createElement('div');
-                        fallback.className = 'fallback-placeholder w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#fff1e8] to-[#fae4d5] p-4 text-center';
-                        fallback.innerHTML = '<span class="font-serif italic text-[14px] text-[#444841]">Folded with warm light ✧</span>';
+                        fallback.className = 'fallback-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center';
+                        fallback.style.backgroundColor = 'var(--theme-bg-card-elevated)';
+                        fallback.innerHTML = '<span class="font-serif italic text-[14px]" style="color: var(--theme-text-secondary)">Folded with warm light ✧</span>';
                         parent.appendChild(fallback);
                       }
                     }}
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#fff1e8] to-[#fae4d5] p-4 text-center">
-                    <Sparkles className="w-8 h-8 text-[#715c1c] mb-1" />
-                    <span className="font-serif italic text-[14px] text-[#444841]">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                    <Sparkles className="w-8 h-8 mb-1" style={{ color: 'var(--theme-accent-warm)' }} />
+                    <span
+                      className="font-serif italic text-[14px]"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
                       Folded with golden thoughts
                     </span>
                   </div>
@@ -117,22 +150,37 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
                     >
                       {mood.name}
                     </span>
-                    <span className="text-[11px] text-[#444841] font-medium">
+                    <span
+                      className="text-[11px] font-medium"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
                       {shortDate}
                     </span>
                   </div>
 
-                  <p className="font-serif text-[18px] sm:text-[19px] font-semibold text-[#241910] line-clamp-2 leading-snug">
+                  <p
+                    className="font-serif text-[18px] sm:text-[19px] font-semibold line-clamp-2 leading-snug"
+                    style={{ color: 'var(--theme-text-primary)' }}
+                  >
                     “{memory.title}”
                   </p>
                 </div>
 
-                <div className="pt-3 mt-2 flex items-center justify-between text-[#444841] text-[12px] border-t border-[#ebd6c7]/50 font-medium">
+                <div
+                  className="pt-3 mt-2 flex items-center justify-between text-[12px] border-t font-medium"
+                  style={{
+                    borderColor: 'var(--theme-border-subtle)',
+                    color: 'var(--theme-text-secondary)',
+                  }}
+                >
                   <span className="flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 fill-[#cab067] text-[#cab067]" />
+                    <Star className="w-3.5 h-3.5 fill-current text-current" style={{ color: 'var(--theme-accent-warm)' }} />
                     <span>{starColor.name}</span>
                   </span>
-                  <span className="group-hover:text-[#55624f] font-semibold transition-colors flex items-center gap-0.5 text-[#7d5356]">
+                  <span
+                    className="font-semibold transition-colors flex items-center gap-0.5 hover:underline"
+                    style={{ color: 'var(--theme-primary-bg)' }}
+                  >
                     <span>Open note</span>
                     <span>→</span>
                   </span>

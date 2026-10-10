@@ -32,7 +32,13 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#fff8f5] shadow-[0_2px_12px_rgba(81,67,56,0.06)] border-b border-[#ebd6c7]/60">
+      <header
+        className="fixed top-0 left-0 right-0 z-40 shadow-[0_2px_12px_rgba(0,0,0,0.06)] border-b transition-colors duration-300"
+        style={{
+          backgroundColor: 'var(--theme-nav-bg)',
+          borderColor: 'var(--theme-nav-border)',
+        }}
+      >
         <div className="h-20 max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 shrink-0">
@@ -48,7 +54,13 @@ export const Header: React.FC<HeaderProps> = ({
                   onError={() => setLogoError(true)}
                 />
               ) : (
-                <div className="w-8 h-8 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center shadow-xs group-hover:rotate-12 transition-transform duration-300">
+                <div
+                  className="w-8 h-8 rounded-xl border flex items-center justify-center shadow-xs group-hover:rotate-12 transition-transform duration-300"
+                  style={{
+                    backgroundColor: 'var(--theme-bg-card-elevated)',
+                    borderColor: 'var(--theme-border-subtle)',
+                  }}
+                >
                   <svg className="w-5 h-5" viewBox="0 0 100 100">
                     <polygon fill="#FDE092" points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36" />
                     <polygon fill="#CAB067" opacity="0.6" points="50,5 50,75 20,95 28,61 2,38 36,36" />
@@ -57,10 +69,16 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               )}
               <div className="flex flex-col">
-                <span className="font-serif text-[20px] font-semibold text-[#241910] tracking-tight leading-tight">
+                <span
+                  className="font-serif text-[20px] font-semibold tracking-tight leading-tight transition-colors duration-300"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
                   Little Moments
                 </span>
-                <span className="hidden lg:block text-[11px] text-[#444841] italic font-normal tracking-wide">
+                <span
+                  className="hidden lg:block text-[11px] italic font-normal tracking-wide transition-colors duration-300"
+                  style={{ color: 'var(--theme-text-secondary)' }}
+                >
                   A little place for all the good things
                 </span>
               </div>
@@ -68,7 +86,13 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Center Navigation Pills */}
-          <nav className="hidden xl:flex items-center gap-1 p-1 rounded-full bg-[#fff1e8]/80 border border-[#ebd6c7]/50">
+          <nav
+            className="hidden xl:flex items-center gap-1 p-1 rounded-full border transition-colors duration-300"
+            style={{
+              backgroundColor: 'var(--theme-bg-secondary)',
+              borderColor: 'var(--theme-border-subtle)',
+            }}
+          >
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -81,11 +105,12 @@ export const Header: React.FC<HeaderProps> = ({
                       onSelectTab(item.id);
                     }
                   }}
-                  className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all duration-200 ${
-                    isActive
-                      ? 'bg-[#ffeadb] text-[#241910] shadow-[0_1px_3px_rgba(81,67,56,0.08)]'
-                      : 'text-[#444841] hover:bg-[#fae4d5]/70 hover:text-[#241910]'
-                  }`}
+                  className="px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all duration-200"
+                  style={{
+                    backgroundColor: isActive ? 'var(--theme-nav-active-bg)' : 'transparent',
+                    color: isActive ? 'var(--theme-nav-active-text)' : 'var(--theme-nav-inactive-text)',
+                    boxShadow: isActive ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                  }}
                 >
                   {item.label}
                 </button>
@@ -98,17 +123,26 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Stars Counter Badge */}
             <div
               onClick={() => onSelectTab('my-jar')}
-              className="hidden md:flex items-center gap-1.5 bg-[#fde092]/30 text-[#715c1c] border border-[#fde092]/60 px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer hover:bg-[#fde092]/40 transition-colors shadow-xs"
+              className="hidden md:flex items-center gap-1.5 border px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer transition-colors shadow-xs"
+              style={{
+                backgroundColor: 'var(--theme-accent-badge-bg)',
+                color: 'var(--theme-accent-badge-text)',
+                borderColor: 'var(--theme-accent-badge-border)',
+              }}
               title="Total folded stars inside jar"
             >
-              <Star className="w-4 h-4 text-[#cab067] fill-[#cab067]" />
+              <Star className="w-4 h-4 fill-current text-current" />
               <span>{starCount} Little Stars Collected</span>
             </div>
 
             {/* Add Moment CTA Button */}
             <button
               onClick={onOpenAddModal}
-              className="flex items-center gap-1.5 bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] px-4 py-1.5 rounded-full text-[13px] font-semibold shadow-[0_2px_6px_-1px_rgba(81,67,56,0.12)] transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-semibold shadow-xs transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+              style={{
+                backgroundColor: 'var(--theme-primary-bg)',
+                color: 'var(--theme-primary-text)',
+              }}
             >
               <PlusCircle className="w-4 h-4" />
               <span className="hidden sm:inline">Add Moment</span>
@@ -125,18 +159,32 @@ export const Header: React.FC<HeaderProps> = ({
                   <img
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaCKJG-yxuRZk5LhmICP4s3pr5lQhDyJxn6mOvfaDAsso9IE6LHUsYly5Ayfr206gefaAxDvDk6m2iCOK7j0lV_NTAU1JG8jWKuHbJNiTElZ7-dPDoHzsjCdHp_EzG1m1--dJ73w81ozsgQYya7Ga8fjEuf1Xpm0NE1qFn3kJ3Rt6Um_cTzgWC3eKGXtGP-BwYowh6SLI6W7Xr752swgqPaHJSMltCv2S4Aqi-n_kLO-uUtN37z5mk"
                     alt="Profile"
-                    className="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(81,67,56,0.15)] ring-2 ring-[#fff1e8]"
+                    className="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(0,0,0,0.15)] ring-2"
+                    style={{
+                      // @ts-ignore
+                      '--tw-ring-color': 'var(--theme-border-subtle)',
+                    }}
                     onError={() => setAvatarError(true)}
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-[#fae4d5] border border-[#ebd6c7] text-[#715c1c] flex items-center justify-center text-[12px] font-bold shadow-xs ring-2 ring-[#fff1e8]">
+                  <div
+                    className="w-8 h-8 rounded-full border flex items-center justify-center text-[12px] font-bold shadow-xs ring-2"
+                    style={{
+                      backgroundColor: 'var(--theme-bg-card-elevated)',
+                      borderColor: 'var(--theme-border-subtle)',
+                      color: 'var(--theme-accent-warm)',
+                    }}
+                  >
                     ✧
                   </div>
                 )}
               </button>
               <button
                 onClick={onOpenSettings}
-                className="w-8 h-8 flex items-center justify-center rounded-full text-[#444841] hover:bg-[#ffeadb] hover:text-[#241910] transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-full transition-colors"
+                style={{
+                  color: 'var(--theme-text-secondary)',
+                }}
                 title="Settings"
               >
                 <Settings className="w-5 h-5" />
@@ -147,7 +195,13 @@ export const Header: React.FC<HeaderProps> = ({
       </header>
 
       {/* Mobile Horizontal Scroll Nav Strip for screens < xl */}
-      <div className="xl:hidden fixed top-20 left-0 right-0 z-30 bg-[#fff8f5] border-b border-[#ebd6c7]/60 px-3 py-2 overflow-x-auto scrollbar-none flex items-center gap-1.5 shadow-xs">
+      <div
+        className="xl:hidden fixed top-20 left-0 right-0 z-30 border-b px-3 py-2 overflow-x-auto scrollbar-none flex items-center gap-1.5 shadow-xs transition-colors duration-300"
+        style={{
+          backgroundColor: 'var(--theme-nav-bg)',
+          borderColor: 'var(--theme-nav-border)',
+        }}
+      >
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -160,11 +214,12 @@ export const Header: React.FC<HeaderProps> = ({
                   onSelectTab(item.id);
                 }
               }}
-              className={`px-3 py-1 rounded-full text-[12px] font-semibold whitespace-nowrap transition-colors ${
-                isActive
-                  ? 'bg-[#ffeadb] text-[#241910] shadow-xs'
-                  : 'text-[#444841] hover:bg-[#fae4d5]/60'
-              }`}
+              className="px-3 py-1 rounded-full text-[12px] font-semibold whitespace-nowrap transition-colors"
+              style={{
+                backgroundColor: isActive ? 'var(--theme-nav-active-bg)' : 'transparent',
+                color: isActive ? 'var(--theme-nav-active-text)' : 'var(--theme-nav-inactive-text)',
+                boxShadow: isActive ? '0 1px 2px rgba(0,0,0,0.06)' : 'none',
+              }}
             >
               {item.label}
             </button>

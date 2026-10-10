@@ -64,22 +64,43 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
     <div className="max-w-[1000px] w-full mx-auto px-4 sm:px-6 pb-24 flex flex-col items-center gap-8">
       {/* Header */}
       <div className="text-center pt-4 max-w-xl">
-        <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#fde092]/30 text-[#715c1c] text-[12px] font-semibold mb-2">
-          <Dices className="w-4 h-4 text-[#715c1c]" />
+        <div
+          className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[12px] font-semibold mb-2"
+          style={{
+            backgroundColor: 'var(--theme-accent-badge-bg)',
+            color: 'var(--theme-accent-badge-text)',
+          }}
+        >
+          <Dices className="w-4 h-4" />
           <span>A Gentle Surprise From Past Days</span>
         </div>
-        <h1 className="font-serif text-[34px] sm:text-[40px] font-semibold text-[#241910] leading-tight">
+        <h1
+          className="font-serif text-[34px] sm:text-[40px] font-semibold leading-tight transition-colors duration-300"
+          style={{ color: 'var(--theme-text-primary)' }}
+        >
           Unfold a Random Star
         </h1>
-        <p className="text-[15px] text-[#444841] mt-1">
+        <p
+          className="text-[15px] mt-1 transition-colors duration-300"
+          style={{ color: 'var(--theme-text-secondary)' }}
+        >
           When today feels heavy or in need of warmth, reach your hand into the jar and open whatever blessing whispers to you first.
         </p>
       </div>
 
       {/* Interactive Unfolding Altar */}
-      <div className="w-full max-w-xl bg-gradient-to-b from-[#fff1e8] via-[#ffeadb]/60 to-[#fae4d5] rounded-3xl p-8 sm:p-12 border border-[#ebd6c7] shadow-inner flex flex-col items-center text-center relative overflow-hidden">
+      <div
+        className="w-full max-w-xl rounded-3xl p-8 sm:p-12 border shadow-inner flex flex-col items-center text-center relative overflow-hidden transition-colors duration-300"
+        style={{
+          backgroundColor: 'var(--theme-bg-secondary)',
+          borderColor: 'var(--theme-border-subtle)',
+        }}
+      >
         {/* Ambient glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-[#fde092]/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full blur-3xl pointer-events-none opacity-40"
+          style={{ backgroundColor: 'var(--theme-accent-warm)' }}
+        />
 
         {!currentMemory ? (
           <div className="flex flex-col items-center py-6 z-10">
@@ -95,7 +116,10 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
               <OrigamiStar size={96} colorId="butter" glow={true} rotation={14} />
             </div>
 
-            <p className="font-serif italic text-[18px] text-[#444841] mt-4 mb-6 max-w-sm">
+            <p
+              className="font-serif italic text-[18px] mt-4 mb-6 max-w-sm"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
               {memories.length === 0
                 ? 'Your jar is currently resting empty. Fold a gentle moment to begin filling it with blessings.'
                 : `“There are ${memories.length} folded moments sleeping inside your jar. Which one wants to greet you today?”`}
@@ -107,7 +131,11 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
                 else onOpenAddModal();
               }}
               disabled={isUnfolding}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[15px] font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-full text-[15px] font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+              style={{
+                backgroundColor: 'var(--theme-primary-bg)',
+                color: 'var(--theme-primary-text)',
+              }}
             >
               {isUnfolding ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -125,10 +153,23 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
           </div>
         ) : (
           /* Unfolded Memory Note Display */
-          <div className="relative w-full bg-[#ffffff] rounded-2xl shadow-xl p-6 sm:p-8 flex flex-col gap-4 text-left border border-[#ebd6c7] z-10 transition-all duration-300">
+          <div
+            className="relative w-full rounded-2xl shadow-xl p-6 sm:p-8 flex flex-col gap-4 text-left border z-10 transition-all duration-300"
+            style={{
+              backgroundColor: 'var(--theme-bg-card)',
+              borderColor: 'var(--theme-border-subtle)',
+            }}
+          >
             {/* Washi Tape */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-7 bg-[#fdc7c9]/90 rounded-xs shadow-xs flex items-center justify-center rotate-[-1deg] washi-tape">
-              <span className="text-[11px] font-semibold text-[#7d5356] tracking-wider uppercase">
+            <div
+              className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-7 rounded-xs shadow-xs flex items-center justify-center rotate-[-1deg] washi-tape border"
+              style={{
+                backgroundColor: 'var(--theme-washi-bg)',
+                borderColor: 'var(--theme-washi-border)',
+                color: 'var(--theme-washi-text)',
+              }}
+            >
+              <span className="text-[11px] font-semibold tracking-wider uppercase">
                 ✦ unfolded blessing
               </span>
             </div>
@@ -141,22 +182,35 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
                     {mood.name} {mood.emoji}
                   </span>
                 )}
-                <span className="text-[12px] text-[#444841]">
+                <span
+                  className="text-[12px]"
+                  style={{ color: 'var(--theme-text-secondary)' }}
+                >
                   {currentMemory.formattedDate}
                 </span>
               </div>
               <button
                 onClick={() => onToggleFavorite(currentMemory.id)}
-                className="text-[#7d5356] hover:scale-110 transition-transform"
+                className="hover:scale-110 transition-transform"
+                style={{ color: 'var(--theme-accent-warm)' }}
                 title="Favorite"
               >
-                <Heart className={`w-5 h-5 ${currentMemory.favorited ? 'fill-[#7d5356]' : ''}`} />
+                <Heart
+                  className="w-5 h-5"
+                  style={{ fill: currentMemory.favorited ? 'currentColor' : 'none' }}
+                />
               </button>
             </div>
 
             {/* Image if available */}
             {currentMemory.imageUrl && (
-              <div className="w-full h-44 rounded-xl overflow-hidden bg-[#ffeadb] border border-[#ebd6c7]">
+              <div
+                className="w-full h-44 rounded-xl overflow-hidden border"
+                style={{
+                  backgroundColor: 'var(--theme-bg-card-elevated)',
+                  borderColor: 'var(--theme-border-subtle)',
+                }}
+              >
                 <img
                   src={currentMemory.imageUrl}
                   alt={currentMemory.title}
@@ -167,32 +221,58 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
 
             {/* Note text */}
             <div>
-              <h3 className="font-serif text-[22px] font-semibold text-[#241910]">
+              <h3
+                className="font-serif text-[22px] font-semibold"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
                 {currentMemory.title}
               </h3>
-              <p className="font-serif italic text-[16px] text-[#444841] leading-relaxed mt-2 border-l-2 border-[#cab067] pl-3 py-1">
+              <p
+                className="font-serif italic text-[16px] leading-relaxed mt-2 border-l-2 pl-3 py-1"
+                style={{
+                  color: 'var(--theme-text-secondary)',
+                  borderColor: 'var(--theme-accent-warm)',
+                }}
+              >
                 “{currentMemory.body}”
               </p>
             </div>
 
             {/* Star provenance */}
-            <div className="bg-[#fff1e8] p-3 rounded-xl flex items-center justify-between text-[12px] text-[#444841]">
+            <div
+              className="p-3 rounded-xl flex items-center justify-between text-[12px] border"
+              style={{
+                backgroundColor: 'var(--theme-bg-secondary)',
+                borderColor: 'var(--theme-border-subtle)',
+                color: 'var(--theme-text-secondary)',
+              }}
+            >
               <div className="flex items-center gap-2">
                 <OrigamiStar colorId={currentMemory.starColor} size={22} rotation={10} />
                 <span>Origami Star #{currentMemory.starNumber} • {starColor?.name}</span>
               </div>
               {currentMemory.location && (
-                <span className="bg-[#ffffff] px-2 py-0.5 rounded text-[11px]">
+                <span
+                  className="px-2 py-0.5 rounded text-[11px]"
+                  style={{
+                    backgroundColor: 'var(--theme-bg-card)',
+                    color: 'var(--theme-text-primary)',
+                  }}
+                >
                   📍 {currentMemory.location}
                 </span>
               )}
             </div>
 
             {/* Next buttons */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#ebd6c7]/60">
+            <div
+              className="flex items-center justify-between pt-3 border-t"
+              style={{ borderColor: 'var(--theme-border-subtle)' }}
+            >
               <button
                 onClick={() => onSelectMemory(currentMemory)}
-                className="text-[13px] text-[#55624f] hover:underline font-semibold"
+                className="text-[13px] hover:underline font-semibold"
+                style={{ color: 'var(--theme-primary-bg)' }}
               >
                 Open Full Screen Note →
               </button>
@@ -200,7 +280,11 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
               <button
                 onClick={handleUnfoldRandom}
                 disabled={isUnfolding}
-                className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[13px] font-semibold transition-all shadow-xs"
+                className="flex items-center gap-1.5 px-5 py-2 rounded-full text-[13px] font-semibold transition-all shadow-xs"
+                style={{
+                  backgroundColor: 'var(--theme-primary-bg)',
+                  color: 'var(--theme-primary-text)',
+                }}
               >
                 <Dices className="w-4 h-4" />
                 <span>Unfold Another Star</span>
@@ -211,12 +295,24 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
       </div>
 
       {/* Gentle Affirmation Card */}
-      <div className="bg-[#ffffff] p-6 rounded-2xl border border-[#ebd6c7] max-w-xl text-center shadow-xs">
-        <Flower2 className="w-6 h-6 text-[#715c1c] mx-auto" />
-        <p className="font-serif italic text-[16px] text-[#241910] mt-1 mb-1">
+      <div
+        className="p-6 rounded-2xl border max-w-xl text-center shadow-xs transition-colors duration-300"
+        style={{
+          backgroundColor: 'var(--theme-bg-card)',
+          borderColor: 'var(--theme-border-subtle)',
+        }}
+      >
+        <Flower2 className="w-6 h-6 mx-auto" style={{ color: 'var(--theme-accent-warm)' }} />
+        <p
+          className="font-serif italic text-[16px] mt-1 mb-1"
+          style={{ color: 'var(--theme-text-primary)' }}
+        >
           “May you remember that what brought you peace once still lives within you now.”
         </p>
-        <span className="text-[12px] text-[#444841]">
+        <span
+          className="text-[12px]"
+          style={{ color: 'var(--theme-text-secondary)' }}
+        >
           — A note from your sanctuary
         </span>
       </div>

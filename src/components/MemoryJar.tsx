@@ -12,6 +12,7 @@ interface MemoryJarProps {
   onSelectMemory: (memory: Memory) => void;
   onOpenAddModal: () => void;
   onOpenSettings?: () => void;
+  onEmptyJar?: () => void;
 }
 
 export const MemoryJar: React.FC<MemoryJarProps> = ({
@@ -20,6 +21,7 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
   onSelectMemory,
   onOpenAddModal,
   onOpenSettings,
+  onEmptyJar,
 }) => {
   const [isJiggling, setIsJiggling] = useState(false);
   const [hoveredStarId, setHoveredStarId] = useState<string | null>(null);
@@ -39,6 +41,18 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
     setTimeout(() => {
       setIsJiggling(false);
     }, 700);
+  };
+
+  const handleEmptyJarClick = () => {
+    if (
+      window.confirm(
+        `Are you sure you want to empty your jar?\n\nThis will remove all ${memories.length} folded star${
+          memories.length === 1 ? '' : 's'
+        } from "${displayName}". Your scrapbook collections will remain safe.`
+      )
+    ) {
+      onEmptyJar?.();
+    }
   };
 
   // Up to 14 most recent / prominent stars placed beautifully inside the jar volume
@@ -71,7 +85,7 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
           {displayName}
         </span>
         <span className="text-[12px] opacity-75">
-          • Tap any folded star to read
+          • {memories.length === 0 ? 'Empty & waiting' : 'Tap any star to read'}
         </span>
         <button
           onClick={handleJarShake}
@@ -86,6 +100,16 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
         >
           Gently Tap Jar ✧
         </button>
+
+        {memories.length > 0 && onEmptyJar && (
+          <button
+            onClick={handleEmptyJarClick}
+            className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all hover:bg-[#fdc7c9]/60 text-[#795153] border border-[#ebd6c7]/80 shadow-xs hover:scale-105 active:scale-95"
+            title="Empty all stars from this jar"
+          >
+            Empty Jar
+          </button>
+        )}
       </div>
 
       {/* The Mason Jar Vessel Container */}
@@ -202,7 +226,11 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
                 <button
                   type="button"
                   onClick={onOpenAddModal}
-                  className="mt-3 px-4 py-1.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[12px] font-semibold shadow-xs transition-all"
+                  className="mt-3 px-4 py-1.5 rounded-full text-[12px] font-semibold shadow-xs transition-all"
+                  style={{
+                    backgroundColor: 'var(--theme-primary-bg)',
+                    color: 'var(--theme-primary-text)',
+                  }}
                 >
                   Fold Your First Star
                 </button>
@@ -268,9 +296,14 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
 
                     {/* Star Tooltip Pill */}
                     <span
-                      className={`absolute -top-7 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-[#f4dfcf] text-[#241910] text-[11px] font-semibold rounded-full whitespace-nowrap shadow-sm border border-[#ebd6c7] pointer-events-none transition-opacity duration-200 ${
+                      className={`absolute -top-7 left-1/2 -translate-x-1/2 px-2.5 py-0.5 text-[11px] font-semibold rounded-full whitespace-nowrap shadow-sm border pointer-events-none transition-opacity duration-200 ${
                         isHovered ? 'opacity-100 z-50' : 'opacity-0'
                       }`}
+                      style={{
+                        backgroundColor: 'var(--theme-bg-card)',
+                        color: 'var(--theme-text-primary)',
+                        borderColor: 'var(--theme-border-subtle)',
+                      }}
                     >
                       {memory.title}
                     </span>
@@ -280,30 +313,34 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
             )}
 
             {/* Clustered decorative base stars (filling bottom jar volume) */}
-            <div className="absolute bottom-1 right-24 opacity-60 pointer-events-none">
-              <svg className="w-8 h-8 rotate-[55deg]" viewBox="0 0 100 100">
-                <polygon
-                  fill="#BDCBB3"
-                  points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36"
-                />
-              </svg>
-            </div>
-            <div className="absolute bottom-2 left-16 opacity-60 pointer-events-none">
-              <svg className="w-9 h-9 rotate-[-45deg]" viewBox="0 0 100 100">
-                <polygon
-                  fill="#E8D5F2"
-                  points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36"
-                />
-              </svg>
-            </div>
-            <div className="absolute bottom-3 left-40 opacity-50 pointer-events-none">
-              <svg className="w-7 h-7 rotate-[18deg]" viewBox="0 0 100 100">
-                <polygon
-                  fill="#FDE092"
-                  points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36"
-                />
-              </svg>
-            </div>
+            {memories.length > 0 && (
+              <>
+                <div className="absolute bottom-1 right-24 opacity-60 pointer-events-none">
+                  <svg className="w-8 h-8 rotate-[55deg]" viewBox="0 0 100 100">
+                    <polygon
+                      fill="#BDCBB3"
+                      points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36"
+                    />
+                  </svg>
+                </div>
+                <div className="absolute bottom-2 left-16 opacity-60 pointer-events-none">
+                  <svg className="w-9 h-9 rotate-[-45deg]" viewBox="0 0 100 100">
+                    <polygon
+                      fill="#E8D5F2"
+                      points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36"
+                    />
+                  </svg>
+                </div>
+                <div className="absolute bottom-3 left-40 opacity-50 pointer-events-none">
+                  <svg className="w-7 h-7 rotate-[18deg]" viewBox="0 0 100 100">
+                    <polygon
+                      fill="#FDE092"
+                      points="50,5 64,36 98,38 72,61 80,95 50,75 20,95 28,61 2,38 36,36"
+                    />
+                  </svg>
+                </div>
+              </>
+            )}
           </div>
         </div>
 

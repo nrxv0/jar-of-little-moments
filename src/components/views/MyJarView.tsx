@@ -17,6 +17,7 @@ interface MyJarViewProps {
   onExploreCollections: () => void;
   onUnfoldRandom: () => void;
   onOpenSettings?: () => void;
+  onEmptyJar?: () => void;
 }
 
 // Generate the date dynamically based on the visitor's local device date & timezone
@@ -39,6 +40,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
   onExploreCollections,
   onUnfoldRandom,
   onOpenSettings,
+  onEmptyJar,
 }) => {
   const [todayGreeting, setTodayGreeting] = useState<string>(getFormattedTodayGreeting);
 
@@ -84,11 +86,17 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
           </span>
         </div>
 
-        <h1 className="font-serif text-[38px] sm:text-[48px] text-[#241910] font-semibold tracking-tight leading-[1.15] mt-1 mb-2">
+        <h1
+          className="font-serif text-[38px] sm:text-[48px] font-semibold tracking-tight leading-[1.15] mt-1 mb-2 transition-colors duration-300"
+          style={{ color: 'var(--theme-text-primary)' }}
+        >
           Some moments are too lovely to let go.
         </h1>
 
-        <p className="text-[16px] sm:text-[18px] text-[#444841] max-w-xl mx-auto mb-6 leading-relaxed">
+        <p
+          className="text-[16px] sm:text-[18px] max-w-xl mx-auto mb-6 leading-relaxed transition-colors duration-300"
+          style={{ color: 'var(--theme-text-secondary)' }}
+        >
           Tuck away the tender smiles, warm mugs, and quiet triumphs that made today gentler.
         </p>
 
@@ -96,7 +104,11 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={() => onOpenAddModal()}
-            className="flex items-center gap-2 px-6 py-3 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+            className="flex items-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+            style={{
+              backgroundColor: 'var(--theme-primary-bg)',
+              color: 'var(--theme-primary-text)',
+            }}
           >
             <Sparkles className="w-5 h-5" />
             <span>Add a Little Moment</span>
@@ -107,18 +119,24 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
               playChime();
               onUnfoldRandom();
             }}
-            className="flex items-center gap-2 px-6 py-3 rounded-full bg-[#ffeadb] text-[#241910] hover:bg-[#fae4d5] text-[14px] font-semibold shadow-xs hover:shadow-md transition-all transform hover:-translate-y-0.5 border border-[#ebd6c7]"
+            className="flex items-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold shadow-xs hover:shadow-md transition-all transform hover:-translate-y-0.5 border"
+            style={{
+              backgroundColor: 'var(--theme-primary-container)',
+              color: 'var(--theme-primary-container-text)',
+              borderColor: 'var(--theme-border-subtle)',
+            }}
           >
-            <Dices className="w-5 h-5 text-[#715c1c]" />
+            <Dices className="w-5 h-5" style={{ color: 'var(--theme-accent-warm)' }} />
             <span>Unfold Random Star</span>
           </button>
 
           <button
             onClick={onGoToJournal}
-            className="flex items-center gap-1.5 px-4 py-3 rounded-full text-[#7d5356] hover:text-[#241910] text-[14px] font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-4 py-3 rounded-full text-[14px] font-semibold transition-colors"
+            style={{ color: 'var(--theme-text-secondary)' }}
           >
             <BookOpen className="w-4 h-4" />
-            <span className="underline decoration-[#7d5356]/40 underline-offset-4">
+            <span className="underline underline-offset-4 opacity-90">
               Visit My Journal
             </span>
           </button>
@@ -132,6 +150,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
         onSelectMemory={onSelectMemory}
         onOpenAddModal={() => onOpenAddModal()}
         onOpenSettings={onOpenSettings}
+        onEmptyJar={onEmptyJar}
       />
 
       {/* Gentle Daily Prompt Banner */}
