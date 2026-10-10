@@ -4,9 +4,10 @@ import { Sparkles } from 'lucide-react';
 interface FooterProps {
   onOpenSettings: () => void;
   onExport: () => void;
+  onOpenAbout?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenSettings, onExport }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenSettings, onExport, onOpenAbout }) => {
   return (
     <footer className="w-full bg-[#fff1e8]/80 py-6 mt-10 border-t border-[#ebd6c7]/60">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-4">
@@ -17,6 +18,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSettings, onExport }) => {
           </div>
 
           <div className="flex items-center gap-6 text-[12px] font-semibold text-[#444841]">
+            {onOpenAbout && (
+              <button
+                onClick={onOpenAbout}
+                className="hover:text-[#241910] transition-colors focus:outline-none"
+              >
+                About
+              </button>
+            )}
             <button
               onClick={onExport}
               className="hover:text-[#241910] transition-colors focus:outline-none"

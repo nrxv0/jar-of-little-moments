@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { ActiveTab, Memory, Collection } from './types';
+import { ActiveTab, Memory, Collection, JarPersonalization } from './types';
 import {
   getStoredMemories,
   saveStoredMemories,
   getStoredCollections,
   saveStoredCollections,
   resetToDefaults,
+  getStoredPersonalization,
+  saveStoredPersonalization,
+  resetStoredPersonalization,
 } from './utils/storage';
+import { DEFAULT_PERSONALIZATION } from './data/personalization';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MemoryModal } from './components/MemoryModal';
@@ -17,6 +21,7 @@ import { JournalView } from './components/views/JournalView';
 import { CalendarView } from './components/views/CalendarView';
 import { SurpriseMeView } from './components/views/SurpriseMeView';
 import { CollectionsView } from './components/views/CollectionsView';
+import { AboutView } from './components/views/AboutView';
 import { playChime } from './utils/audio';
 
 export default function App() {
@@ -36,6 +41,14 @@ export default function App() {
     }
   });
 
+  const [personalization, setPersonalization] = useState<JarPersonalization>(() => {
+    try {
+      return getStoredPersonalization();
+    } catch {
+      return DEFAULT_PERSONALIZATION;
+    }
+  });
+
   const [selectedMemory, setSelectedMemory] = useState<Memory | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [initialPromptForAdd, setInitialPromptForAdd] = useState<string | undefined>(undefined);
@@ -51,6 +64,17 @@ export default function App() {
   const updateCollections = (newCollections: Collection[]) => {
     setCollections(newCollections);
     saveStoredCollections(newCollections);
+  };
+
+  // Save personalization whenever updated
+  const handleUpdatePersonalization = (newPersonalization: JarPersonalization) => {
+    setPersonalization(newPersonalization);
+    saveStoredPersonalization(newPersonalization);
+  };
+
+  const handleResetPersonalization = () => {
+    const defaults = resetStoredPersonalization();
+    setPersonalization(defaults);
   };
 
   const handleAddMemory = (newMemory: Memory) => {
@@ -143,11 +167,13 @@ export default function App() {
         {activeTab === 'my-jar' && (
           <MyJarView
             memories={memories}
+            personalization={personalization}
             onSelectMemory={(m) => setSelectedMemory(m)}
             onOpenAddModal={handleOpenAddModal}
             onGoToJournal={() => setActiveTab('memory-journal')}
             onExploreCollections={() => setActiveTab('collections')}
             onUnfoldRandom={handleUnfoldRandom}
+            onOpenSettings={() => setIsSettingsOpen(true)}
           />
         )}
 
@@ -188,10 +214,25 @@ export default function App() {
             onDeleteAllCollections={handleDeleteAllCollections}
           />
         )}
+
+        {activeTab === 'about' && (
+          <AboutView
+            onGoToJar={() => {
+              setActiveTab('my-jar');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenAddModal={() => handleOpenAddModal()}
+            onOpenSettings={() => setIsSettingsOpen(true)}
+          />
+        )}
       </main>
 
       {/* Footer */}
       <Footer
+        onOpenAbout={() => {
+          setActiveTab('about');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onExport={() => setIsSettingsOpen(true)}
       />
@@ -227,6 +268,9 @@ export default function App() {
         onClose={() => setIsSettingsOpen(false)}
         memories={memories}
         collections={collections}
+        personalization={personalization}
+        onUpdatePersonalization={handleUpdatePersonalization}
+        onResetPersonalization={handleResetPersonalization}
         onResetDefaults={handleResetDefaults}
         onImportData={handleImportData}
         onEmptyJar={handleEmptyJar}

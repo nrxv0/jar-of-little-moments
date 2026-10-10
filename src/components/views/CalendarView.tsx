@@ -15,10 +15,11 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   onSelectMemory,
   onOpenAddModal,
 }) => {
-  // Calendar focused on October 2024 (matching the initial prompt and current memories)
-  const [currentYear, setCurrentYear] = useState(2024);
-  const [currentMonth, setCurrentMonth] = useState(9); // 0-indexed: 9 = October
-  const [selectedDay, setSelectedDay] = useState<number | null>(22);
+  // Calendar defaults to the visitor's current local date
+  const today = new Date();
+  const [currentYear, setCurrentYear] = useState(() => today.getFullYear());
+  const [currentMonth, setCurrentMonth] = useState(() => today.getMonth()); // 0-indexed
+  const [selectedDay, setSelectedDay] = useState<number | null>(() => today.getDate());
 
   const monthNames = [
     'January', 'February', 'March', 'April', 'May', 'June',

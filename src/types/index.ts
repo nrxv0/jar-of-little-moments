@@ -74,4 +74,20 @@ export type ActiveTab =
   | 'memory-journal'
   | 'calendar'
   | 'surprise-me'
-  | 'collections';
+  | 'collections'
+  | 'about';
+
+export type JarAtmosphere = 'daylight' | 'sunset' | 'midnight';
+
+export type AccentPaletteId =
+  | 'warm-cream'
+  | 'sage-green'
+  | 'dusty-rose'
+  | 'lavender'
+  | 'butter-yellow';
+
+export interface JarPersonalization {
+  jarName: string;
+  atmosphere: JarAtmosphere;
+  palette: AccentPaletteId;
+}

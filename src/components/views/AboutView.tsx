@@ -1,0 +1,360 @@
+import React from 'react';
+import {
+  Sparkles,
+  Heart,
+  Star,
+  ShieldCheck,
+  HardDrive,
+  Download,
+  BookOpen,
+  Calendar,
+  FolderHeart,
+  PlusCircle,
+  HelpCircle,
+  Smartphone,
+  ArrowRight,
+  Sliders,
+  Feather,
+  Info,
+} from 'lucide-react';
+import { OrigamiStar } from '../OrigamiStar';
+import { StarColorId } from '../../types';
+
+interface AboutViewProps {
+  onGoToJar: () => void;
+  onOpenAddModal: () => void;
+  onOpenSettings: () => void;
+}
+
+export const AboutView: React.FC<AboutViewProps> = ({
+  onGoToJar,
+  onOpenAddModal,
+  onOpenSettings,
+}) => {
+  const sampleStarColors: StarColorId[] = [
+    'butter',
+    'lavender',
+    'dusty-rose',
+    'sage',
+    'sky',
+    'peach',
+    'cream',
+  ];
+
+  return (
+    <div className="max-w-[1000px] w-full mx-auto px-4 sm:px-6 pb-24 flex flex-col gap-10">
+      {/* Hero / Scrapbook Banner */}
+      <div className="pt-4 border-b border-[#ebd6c7] pb-8">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fde092]/30 text-[#715c1c] text-[12px] font-semibold mb-3">
+          <Sparkles className="w-4 h-4 text-[#715c1c]" />
+          <span>About Little Moments • A Digital Gratitude Sanctuary</span>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <h1 className="font-serif text-[32px] sm:text-[42px] font-semibold text-[#241910] leading-tight mb-3">
+              A quiet place for all the good things
+            </h1>
+            <p className="text-[15px] sm:text-[16px] text-[#444841] leading-relaxed">
+              Little Moments was crafted as a peaceful, tactile haven away from fast feeds and endless notifications.
+              Inspired by the gentle tradition of origami lucky paper stars (<em>hoshigami</em>) and keepsake memory jars,
+              this website lets you pause, notice life’s tender blessings, and fold them away into a glowing jar of quiet joy.
+            </p>
+          </div>
+
+          {/* Quick Action Buttons */}
+          <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+            <button
+              onClick={onGoToJar}
+              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#fae4d5] hover:bg-[#ffeadb] text-[#241910] text-[13px] font-semibold border border-[#ebd6c7] shadow-xs transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <Star className="w-4 h-4 text-[#cab067] fill-[#cab067]" />
+              <span>Visit Your Jar</span>
+            </button>
+            <button
+              onClick={onOpenAddModal}
+              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#a9b7a0] hover:bg-[#55624f] text-[#3c4836] hover:text-[#ffffff] text-[13px] font-semibold shadow-xs transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <PlusCircle className="w-4 h-4" />
+              <span>Fold a New Memory</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Decorative row of origami paper stars */}
+        <div className="flex items-center justify-center gap-3 sm:gap-6 mt-8 py-3 px-4 rounded-2xl bg-[#fff1e8]/60 border border-[#ebd6c7]/50 overflow-x-auto scrollbar-none">
+          {sampleStarColors.map((color, idx) => (
+            <div key={color} className="flex items-center gap-2">
+              <OrigamiStar
+                colorId={color}
+                size={28}
+                rotation={((idx * 47) % 360) - 180}
+              />
+              <span className="text-[11px] font-medium text-[#795153] capitalize hidden sm:inline">
+                {color.replace('-', ' ')}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* How It Works (3 Steps) */}
+      <section className="flex flex-col gap-5">
+        <div className="flex items-center gap-2">
+          <Feather className="w-5 h-5 text-[#55624f]" />
+          <h2 className="font-serif text-[24px] sm:text-[28px] font-semibold text-[#241910]">
+            How It Works
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Step 1 */}
+          <div className="bg-[#ffffff]/80 backdrop-blur-xs rounded-2xl p-6 border border-[#ebd6c7] shadow-[0_2px_8px_rgba(81,67,56,0.04)] flex flex-col gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#fde092]/30 border border-[#fde092]/60 flex items-center justify-center text-[#715c1c] font-serif font-bold text-[18px]">
+              1
+            </div>
+            <h3 className="font-serif text-[18px] font-semibold text-[#241910]">
+              Notice & Write
+            </h3>
+            <p className="text-[13px] text-[#444841] leading-relaxed">
+              When a small blessing happens—a warm mug of tea, golden afternoon sunlight, or a heartfelt word—take a moment to write it down with an optional photo and location.
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div className="bg-[#ffffff]/80 backdrop-blur-xs rounded-2xl p-6 border border-[#ebd6c7] shadow-[0_2px_8px_rgba(81,67,56,0.04)] flex flex-col gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#fdc7c9]/30 border border-[#fdc7c9]/60 flex items-center justify-center text-[#795153] font-serif font-bold text-[18px]">
+              2
+            </div>
+            <h3 className="font-serif text-[18px] font-semibold text-[#241910]">
+              Fold into an Origami Star
+            </h3>
+            <p className="text-[13px] text-[#444841] leading-relaxed">
+              Select an emotional tone (Peaceful, Grateful, Cozy, Joyful, Loved) and your preferred pastel origami paper. Your memory is folded into a 3D star that gently drops into your jar.
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div className="bg-[#ffffff]/80 backdrop-blur-xs rounded-2xl p-6 border border-[#ebd6c7] shadow-[0_2px_8px_rgba(81,67,56,0.04)] flex flex-col gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#a9b7a0]/30 border border-[#a9b7a0]/60 flex items-center justify-center text-[#3c4836] font-serif font-bold text-[18px]">
+              3
+            </div>
+            <h3 className="font-serif text-[18px] font-semibold text-[#241910]">
+              Unfold Whenever Needed
+            </h3>
+            <p className="text-[13px] text-[#444841] leading-relaxed">
+              Watch your jar fill over weeks and seasons. Whenever you need comfort or a gentle smile, tap any star in the jar or use &ldquo;Surprise Me&rdquo; to unfold a random blessing with a soft chime.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Features */}
+      <section className="flex flex-col gap-5">
+        <div className="flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-[#55624f]" />
+          <h2 className="font-serif text-[24px] sm:text-[28px] font-semibold text-[#241910]">
+            Main Features & Sanctuaries
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Jar */}
+          <div className="p-5 rounded-2xl bg-[#ffffff]/70 border border-[#ebd6c7] flex gap-3.5 items-start">
+            <div className="w-9 h-9 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center text-[#715c1c] shrink-0">
+              <Star className="w-4 h-4 fill-[#cab067] text-[#cab067]" />
+            </div>
+            <div>
+              <h4 className="font-serif text-[16px] font-semibold text-[#241910] mb-1">
+                The Living Glass Jar
+              </h4>
+              <p className="text-[13px] text-[#444841] leading-relaxed">
+                A centerpiece jar that holds your folded paper stars. Features three atmosphere lightings (Daylight, Golden Sunset, and Midnight Glow) and customizable jar titles.
+              </p>
+            </div>
+          </div>
+
+          {/* Journal */}
+          <div className="p-5 rounded-2xl bg-[#ffffff]/70 border border-[#ebd6c7] flex gap-3.5 items-start">
+            <div className="w-9 h-9 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center text-[#715c1c] shrink-0">
+              <BookOpen className="w-4 h-4 text-[#55624f]" />
+            </div>
+            <div>
+              <h4 className="font-serif text-[16px] font-semibold text-[#241910] mb-1">
+                The Memory Journal
+              </h4>
+              <p className="text-[13px] text-[#444841] leading-relaxed">
+                A scrapbook view where all your folded memories are gathered in chronological order. Search your thoughts, filter by mood or paper color, and heart your favorites.
+              </p>
+            </div>
+          </div>
+
+          {/* Calendar */}
+          <div className="p-5 rounded-2xl bg-[#ffffff]/70 border border-[#ebd6c7] flex gap-3.5 items-start">
+            <div className="w-9 h-9 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center text-[#715c1c] shrink-0">
+              <Calendar className="w-4 h-4 text-[#795153]" />
+            </div>
+            <div>
+              <h4 className="font-serif text-[16px] font-semibold text-[#241910] mb-1">
+                Calendar of Blessings
+              </h4>
+              <p className="text-[13px] text-[#444841] leading-relaxed">
+                Follow your gentle rhythm across the calendar month. Spot days highlighted by folded stars and revisit memories pinned to specific dates.
+              </p>
+            </div>
+          </div>
+
+          {/* Collections */}
+          <div className="p-5 rounded-2xl bg-[#ffffff]/70 border border-[#ebd6c7] flex gap-3.5 items-start">
+            <div className="w-9 h-9 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center text-[#715c1c] shrink-0">
+              <FolderHeart className="w-4 h-4 text-[#55624f]" />
+            </div>
+            <div>
+              <h4 className="font-serif text-[16px] font-semibold text-[#241910] mb-1">
+                Keepsake Collections
+              </h4>
+              <p className="text-[13px] text-[#444841] leading-relaxed">
+                Group memories into thematic albums like Nature &amp; Serenity, Little Joys, or Tender Evenings. Deleting a collection always safely preserves your memories.
+              </p>
+            </div>
+          </div>
+
+          {/* Surprise Me */}
+          <div className="p-5 rounded-2xl bg-[#ffffff]/70 border border-[#ebd6c7] flex gap-3.5 items-start">
+            <div className="w-9 h-9 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center text-[#715c1c] shrink-0">
+              <Sparkles className="w-4 h-4 text-[#715c1c]" />
+            </div>
+            <div>
+              <h4 className="font-serif text-[16px] font-semibold text-[#241910] mb-1">
+                Surprise Me (Serendipity)
+              </h4>
+              <p className="text-[13px] text-[#444841] leading-relaxed">
+                Draw a serendipitous star from your jar with a calming audio chime whenever you need a touch of warmth or a reminder of past peaceful days.
+              </p>
+            </div>
+          </div>
+
+          {/* Personalization & Sanctuary */}
+          <div className="p-5 rounded-2xl bg-[#ffffff]/70 border border-[#ebd6c7] flex gap-3.5 items-start">
+            <div className="w-9 h-9 rounded-xl bg-[#fae4d5] border border-[#ebd6c7] flex items-center justify-center text-[#715c1c] shrink-0">
+              <Sliders className="w-4 h-4 text-[#55624f]" />
+            </div>
+            <div>
+              <h4 className="font-serif text-[16px] font-semibold text-[#241910] mb-1">
+                Personalization &amp; Atmosphere
+              </h4>
+              <p className="text-[13px] text-[#444841] leading-relaxed">
+                Customize your jar title, pick from 5 warm accent palettes (Warm Cream, Sage Green, Dusty Rose, Lavender, Butter Yellow), and manage your sanctuary.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy and Data Storage (Detailed, Transparent & Friendly) */}
+      <section className="bg-[#fff1e8]/90 rounded-3xl p-6 sm:p-8 border border-[#ebd6c7] shadow-[0_4px_16px_rgba(81,67,56,0.06)] flex flex-col gap-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#ffffff] border border-[#ebd6c7] flex items-center justify-center text-[#55624f] shadow-xs">
+            <ShieldCheck className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="font-serif text-[22px] sm:text-[26px] font-semibold text-[#241910]">
+              Privacy &amp; Data Storage
+            </h2>
+            <p className="text-[13px] text-[#444841]">
+              How your memories are stored, where they live, and how to keep them safe.
+            </p>
+          </div>
+        </div>
+
+        {/* 100% Client-Side Local Storage */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div className="bg-[#ffffff]/85 rounded-2xl p-5 border border-[#ebd6c7]/80 flex flex-col gap-2.5">
+            <div className="flex items-center gap-2 text-[#55624f] font-semibold text-[14px]">
+              <HardDrive className="w-4 h-4" />
+              <span>Stored Exclusively in Your Browser</span>
+            </div>
+            <p className="text-[13px] text-[#444841] leading-relaxed">
+              Every memory, star, collection, and personal setting is saved directly in your web browser using HTML5 <strong>localStorage</strong>.
+              There is <strong>no remote server database</strong>, <strong>no user account</strong>, and <strong>no tracking or advertising</strong>.
+              Your reflections remain completely on your own device.
+            </p>
+          </div>
+
+          <div className="bg-[#ffffff]/85 rounded-2xl p-5 border border-[#ebd6c7]/80 flex flex-col gap-2.5">
+            <div className="flex items-center gap-2 text-[#55624f] font-semibold text-[14px]">
+              <Download className="w-4 h-4" />
+              <span>Portable Backup &amp; Restore</span>
+            </div>
+            <p className="text-[13px] text-[#444841] leading-relaxed">
+              You can export all your saved stars at any time as a portable <strong>JSON backup file</strong> via Settings or the footer.
+              Keep this file on your drive or cloud storage to safely preserve your memories or easily transfer them to another device.
+            </p>
+          </div>
+        </div>
+
+        {/* Important Things to Know */}
+        <div className="bg-[#ffffff]/70 rounded-2xl p-5 border border-[#ebd6c7]/80 flex flex-col gap-3">
+          <div className="flex items-center gap-2 text-[#795153] font-semibold text-[14px]">
+            <Info className="w-4 h-4" />
+            <span>Important details to know about browser data</span>
+          </div>
+          <ul className="space-y-2.5 text-[13px] text-[#444841] leading-relaxed">
+            <li className="flex items-start gap-2">
+              <span className="text-[#55624f] font-bold">•</span>
+              <span>
+                <strong>Clearing Browser Cache / Website Data:</strong> Because data is stored in your local browser, clearing your browser&rsquo;s cache, site cookies, or website data will erase your saved memories. We recommend downloading a backup whenever you add meaningful milestones.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-[#55624f] font-bold">•</span>
+              <span>
+                <strong>Private &amp; Incognito Windows:</strong> Browsing in Private/Incognito mode deletes local storage as soon as the private window is closed. To ensure your stars stay in your jar, use a regular browser session.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-[#55624f] font-bold">•</span>
+              <span>
+                <strong>Switching Devices or Browsers:</strong> Your memories do not automatically sync between different devices (such as laptop and phone) or between different browsers (such as Safari and Chrome). To move your memories, simply export them from your first browser and import them on the second.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Return to Jar / Add a Memory Footer CTA */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-2xl bg-[#ffffff]/80 border border-[#ebd6c7] shadow-xs">
+        <div className="flex items-center gap-3 text-center sm:text-left">
+          <div className="w-10 h-10 rounded-full bg-[#fde092]/30 flex items-center justify-center shrink-0">
+            <Heart className="w-5 h-5 text-[#795153] fill-[#fdc7c9]" />
+          </div>
+          <div>
+            <h3 className="font-serif text-[17px] font-semibold text-[#241910]">
+              Ready to tend to your moments?
+            </h3>
+            <p className="text-[13px] text-[#444841]">
+              Every quiet blessing counts, no matter how small.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <button
+            onClick={onGoToJar}
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#fae4d5] hover:bg-[#ffeadb] text-[#241910] text-[13px] font-semibold border border-[#ebd6c7] shadow-xs transition-all"
+          >
+            <span>Back to My Jar</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+          <button
+            onClick={onOpenAddModal}
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#a9b7a0] hover:bg-[#55624f] text-[#3c4836] hover:text-[#ffffff] text-[13px] font-semibold shadow-xs transition-all"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>Add a Memory</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

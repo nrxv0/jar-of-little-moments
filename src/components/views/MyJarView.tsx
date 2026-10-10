@@ -1,38 +1,86 @@
-import React from 'react';
-import { Memory } from '../../types';
+import React, { useState, useEffect } from 'react';
+import { Memory, JarPersonalization } from '../../types';
 import { MemoryJar } from '../MemoryJar';
 import { PromptCard } from '../PromptCard';
 import { StatsBento } from '../StatsBento';
 import { RecentlyUnfolded } from '../RecentlyUnfolded';
 import { playChime } from '../../utils/audio';
+import { ACCENT_PALETTES } from '../../data/personalization';
 import { Sparkles, Dices, BookOpen } from 'lucide-react';
 
 interface MyJarViewProps {
   memories: Memory[];
+  personalization: JarPersonalization;
   onSelectMemory: (memory: Memory) => void;
   onOpenAddModal: (prompt?: string) => void;
   onGoToJournal: () => void;
   onExploreCollections: () => void;
   onUnfoldRandom: () => void;
+  onOpenSettings?: () => void;
 }
+
+// Generate the date dynamically based on the visitor's local device date & timezone
+const getFormattedTodayGreeting = (): string => {
+  const now = new Date();
+  const dateFormatted = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(now);
+  return `Hello, little dreamer • Today is ${dateFormatted}`;
+};
 
 export const MyJarView: React.FC<MyJarViewProps> = ({
   memories,
+  personalization,
   onSelectMemory,
   onOpenAddModal,
   onGoToJournal,
   onExploreCollections,
   onUnfoldRandom,
+  onOpenSettings,
 }) => {
+  const [todayGreeting, setTodayGreeting] = useState<string>(getFormattedTodayGreeting);
+
+  // Automatically update greeting when date changes (including across midnight) or on tab focus
+  useEffect(() => {
+    const updateGreeting = () => {
+      setTodayGreeting(getFormattedTodayGreeting());
+    };
+
+    // Check periodically so midnight rollover updates smoothly
+    const intervalId = setInterval(updateGreeting, 30000);
+
+    window.addEventListener('focus', updateGreeting);
+    document.addEventListener('visibilitychange', updateGreeting);
+
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener('focus', updateGreeting);
+      document.removeEventListener('visibilitychange', updateGreeting);
+    };
+  }, []);
+
+  const paletteConfig = ACCENT_PALETTES[personalization.palette] || ACCENT_PALETTES['warm-cream'];
+
   return (
     <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 pb-24 flex flex-col gap-10">
       {/* Warm Hero Header */}
       <section className="relative pt-6 pb-2 flex flex-col items-center text-center max-w-3xl mx-auto">
-        {/* Greeting Pill with subtle floating star */}
-        <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#ffeadb] border border-[#ebd6c7]/60 shadow-xs mb-3">
-          <Sparkles className="w-4 h-4 text-[#715c1c]" />
-          <span className="text-[13px] font-semibold text-[#444841]">
-            Hello, little dreamer • Today is Thursday, October 24
+        {/* Dynamic Greeting Pill with local device date & weekday */}
+        <div
+          className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full shadow-xs mb-3 border transition-colors duration-300"
+          style={{
+            backgroundColor: paletteConfig.pillBg,
+            borderColor: paletteConfig.pillBorder,
+          }}
+        >
+          <Sparkles className="w-4 h-4" style={{ color: paletteConfig.accentDot }} />
+          <span
+            className="text-[13px] font-semibold transition-colors duration-300"
+            style={{ color: paletteConfig.pillText }}
+          >
+            {todayGreeting}
           </span>
         </div>
 
@@ -80,8 +128,10 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
       {/* Visual Centerpiece: The Happiness Memory Jar Shelf */}
       <MemoryJar
         memories={memories}
+        personalization={personalization}
         onSelectMemory={onSelectMemory}
         onOpenAddModal={() => onOpenAddModal()}
+        onOpenSettings={onOpenSettings}
       />
 
       {/* Gentle Daily Prompt Banner */}

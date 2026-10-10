@@ -27,6 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'calendar', label: 'Calendar' },
     { id: 'surprise-me', label: 'Surprise Me' },
     { id: 'collections', label: 'Collections' },
+    { id: 'about', label: 'About' },
   ];
 
   return (
