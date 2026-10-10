@@ -54,7 +54,7 @@ export class ErrorBoundary extends Component<Props, State> {
               }}
               className="px-5 py-2.5 rounded-full bg-[#ffeadb] text-[#241910] text-sm font-semibold hover:bg-[#fae4d5] transition-colors border border-[#ebd6c7]"
             >
-              Reset to Fresh Sanctuary
+              Reset App & Clear Data
             </button>
           </div>
         </div>

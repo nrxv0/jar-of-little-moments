@@ -27,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSettings, onExport }) => {
               onClick={onOpenSettings}
               className="hover:text-[#241910] transition-colors focus:outline-none"
             >
-              Privacy & Sanctuary
+              Settings
             </button>
           </div>
         </div>

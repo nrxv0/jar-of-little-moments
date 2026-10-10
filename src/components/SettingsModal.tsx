@@ -100,7 +100,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="flex items-center gap-2">
             <Flower2 className="w-6 h-6 text-[#715c1c]" />
             <h2 className="font-serif text-[22px] font-semibold text-[#241910]">
-              Sanctuary & Keepsake Settings
+              Settings
             </h2>
           </div>
           <button
@@ -164,10 +164,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </label>
         </div>
 
-        {/* Sanctuary & Jar Management */}
+        {/* Jar & Collection Management */}
         <div className="flex flex-col gap-2 pt-2 border-t border-[#ebd6c7]/60">
           <label className="text-[12px] font-semibold text-[#795153] uppercase tracking-wider">
-            Sanctuary & Jar Management
+            Jar & Collection Management
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button

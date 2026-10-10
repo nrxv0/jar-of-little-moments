@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={onOpenSettings}
                 className="w-8 h-8 flex items-center justify-center rounded-full text-[#444841] hover:bg-[#ffeadb] hover:text-[#241910] transition-colors"
-                title="Sanctuary Settings & Export"
+                title="Settings"
               >
                 <Settings className="w-5 h-5" />
               </button>
