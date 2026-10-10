@@ -8,14 +8,27 @@ export function getStoredMemories(): Memory[] {
   if (typeof window === 'undefined') return INITIAL_MEMORIES;
   try {
     const raw = localStorage.getItem(MEMORIES_STORAGE_KEY);
-    if (!raw) {
+    if (raw === null) {
       localStorage.setItem(MEMORIES_STORAGE_KEY, JSON.stringify(INITIAL_MEMORIES));
       return INITIAL_MEMORIES;
     }
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    if (!Array.isArray(parsed)) {
       return INITIAL_MEMORIES;
     }
+
+    // If the storage contains the exact legacy 24 starter pack without user additions,
+    // seamlessly migrate to the reduced starter pack
+    const isLegacy24Default =
+      parsed.length === 24 &&
+      parsed.every((m: Memory) => m.id && m.id.startsWith('mem-') && parseInt(m.id.replace('mem-', ''), 10) <= 24);
+
+    if (isLegacy24Default) {
+      localStorage.setItem(MEMORIES_STORAGE_KEY, JSON.stringify(INITIAL_MEMORIES));
+      return INITIAL_MEMORIES;
+    }
+
+    // Preserve the user's memories, including an empty array when jar is emptied!
     return parsed;
   } catch (e) {
     console.error('Failed to parse stored memories:', e);
@@ -36,14 +49,15 @@ export function getStoredCollections(): Collection[] {
   if (typeof window === 'undefined') return INITIAL_COLLECTIONS;
   try {
     const raw = localStorage.getItem(COLLECTIONS_STORAGE_KEY);
-    if (!raw) {
+    if (raw === null) {
       localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(INITIAL_COLLECTIONS));
       return INITIAL_COLLECTIONS;
     }
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    if (!Array.isArray(parsed)) {
       return INITIAL_COLLECTIONS;
     }
+    // Return parsed even if empty array (when user deletes all collections)
     return parsed;
   } catch (e) {
     return INITIAL_COLLECTIONS;

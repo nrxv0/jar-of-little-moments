@@ -1,28 +1,50 @@
 import React, { useState } from 'react';
 import { Collection, Memory } from '../../types';
-import { INITIAL_COLLECTIONS } from '../../data/constants';
 import { OrigamiStar } from '../OrigamiStar';
-import { FolderHeart, FolderPlus, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  FolderHeart,
+  FolderPlus,
+  FolderX,
+  Trash2,
+  ArrowLeft,
+  ArrowRight,
+  Sparkles,
+  Inbox,
+} from 'lucide-react';
 
 interface CollectionsViewProps {
   memories: Memory[];
+  collections: Collection[];
   onSelectMemory: (memory: Memory) => void;
   onOpenAddModal: () => void;
+  onCreateCollection: (collection: Collection) => void;
+  onDeleteCollection: (collectionId: string) => void;
+  onDeleteAllCollections: () => void;
 }
 
 export const CollectionsView: React.FC<CollectionsViewProps> = ({
   memories,
+  collections,
   onSelectMemory,
   onOpenAddModal,
+  onCreateCollection,
+  onDeleteCollection,
+  onDeleteAllCollections,
 }) => {
-  const [collections, setCollections] = useState<Collection[]>(INITIAL_COLLECTIONS);
   const [selectedCollectionId, setSelectedCollectionId] = useState<string | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [newColName, setNewColName] = useState('');
   const [newColDesc, setNewColDesc] = useState('');
 
+  const uncategorizedMemories = memories.filter(
+    (m) => !m.collectionId || !collections.some((c) => c.id === m.collectionId)
+  );
+
+  const isUncategorizedActive = selectedCollectionId === 'uncategorized';
   const activeCollection = collections.find((c) => c.id === selectedCollectionId);
-  const activeMemories = selectedCollectionId
+  const activeMemories = isUncategorizedActive
+    ? uncategorizedMemories
+    : selectedCollectionId
     ? memories.filter((m) => m.collectionId === selectedCollectionId)
     : [];
 
@@ -40,11 +62,35 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
       accentColor: '#fdc7c9',
     };
 
-    setCollections([...collections, newCol]);
+    onCreateCollection(newCol);
     setIsCreatingNew(false);
     setNewColName('');
     setNewColDesc('');
     setSelectedCollectionId(newCol.id);
+  };
+
+  const handleDeleteSingle = (col: Collection) => {
+    if (
+      window.confirm(
+        `Are you sure you want to delete the "${col.name}" collection?\n\nAll memories inside will be preserved as uncategorized.`
+      )
+    ) {
+      if (selectedCollectionId === col.id) {
+        setSelectedCollectionId(null);
+      }
+      onDeleteCollection(col.id);
+    }
+  };
+
+  const handleDeleteAll = () => {
+    if (
+      window.confirm(
+        'Are you sure you want to delete all collections?\n\nAll of your saved memories will be preserved as uncategorized.'
+      )
+    ) {
+      setSelectedCollectionId(null);
+      onDeleteAllCollections();
+    }
   };
 
   return (
@@ -64,13 +110,26 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
           </p>
         </div>
 
-        <button
-          onClick={() => setIsCreatingNew(true)}
-          className="self-start sm:self-center flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ffeadb] text-[#715c1c] hover:bg-[#fae4d5] text-[13px] font-semibold border border-[#ebd6c7] transition-all"
-        >
-          <FolderPlus className="w-4 h-4" />
-          <span>New Collection</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+          {collections.length > 0 && (
+            <button
+              onClick={handleDeleteAll}
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#fff1e8] text-[#795153] hover:bg-[#fdc7c9]/40 text-[13px] font-semibold border border-[#ebd6c7] transition-all"
+              title="Delete all collections while keeping memories intact"
+            >
+              <FolderX className="w-4 h-4 text-[#795153]" />
+              <span>Delete All Collections</span>
+            </button>
+          )}
+
+          <button
+            onClick={() => setIsCreatingNew(true)}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ffeadb] text-[#715c1c] hover:bg-[#fae4d5] text-[13px] font-semibold border border-[#ebd6c7] transition-all"
+          >
+            <FolderPlus className="w-4 h-4" />
+            <span>New Collection</span>
+          </button>
+        </div>
       </div>
 
       {/* New Collection Modal / Inline drawer */}
@@ -127,35 +186,51 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
         </form>
       )}
 
-      {/* If looking inside a specific collection */}
-      {selectedCollectionId && activeCollection ? (
+      {/* If looking inside a specific collection or uncategorized */}
+      {selectedCollectionId && (activeCollection || isUncategorizedActive) ? (
         <div className="flex flex-col gap-6">
-          <div className="flex items-center justify-between bg-[#ffffff] p-6 rounded-2xl border border-[#ebd6c7] shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#ffffff] p-6 rounded-2xl border border-[#ebd6c7] shadow-xs">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setSelectedCollectionId(null)}
-                className="w-9 h-9 rounded-full bg-[#fff1e8] hover:bg-[#fae4d5] flex items-center justify-center text-[#241910] transition-colors"
+                className="w-9 h-9 rounded-full bg-[#fff1e8] hover:bg-[#fae4d5] flex items-center justify-center text-[#241910] transition-colors shrink-0"
                 title="Back to all albums"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-[#715c1c] font-semibold">
-                  Album Collection
+                  {isUncategorizedActive ? 'Preserved Moments' : 'Album Collection'}
                 </span>
                 <h2 className="font-serif text-[24px] font-semibold text-[#241910]">
-                  {activeCollection.name}
+                  {isUncategorizedActive ? 'Uncategorized Moments' : activeCollection?.name}
                 </h2>
-                <p className="text-[13px] text-[#444841]">{activeCollection.description}</p>
+                <p className="text-[13px] text-[#444841]">
+                  {isUncategorizedActive
+                    ? 'Memories safely kept outside of themed scrapbooks.'
+                    : activeCollection?.description}
+                </p>
               </div>
             </div>
 
-            <button
-              onClick={onOpenAddModal}
-              className="px-4 py-2 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[13px] font-semibold"
-            >
-              + Add to this Album
-            </button>
+            <div className="flex items-center gap-2 self-start sm:self-center">
+              {!isUncategorizedActive && activeCollection && (
+                <button
+                  onClick={() => handleDeleteSingle(activeCollection)}
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#fff1e8] text-[#795153] hover:bg-[#fdc7c9]/40 text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+                  title="Delete this collection and keep memories"
+                >
+                  <Trash2 className="w-4 h-4 text-[#795153]" />
+                  <span>Delete Collection</span>
+                </button>
+              )}
+              <button
+                onClick={onOpenAddModal}
+                className="px-4 py-2 rounded-full bg-[#a9b7a0] text-[#3c4836] hover:bg-[#55624f] hover:text-[#ffffff] text-[13px] font-semibold"
+              >
+                + Add a Memory
+              </button>
+            </div>
           </div>
 
           {activeMemories.length === 0 ? (
@@ -212,51 +287,113 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
         </div>
       ) : (
         /* Albums Grid */
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {collections.map((col) => {
-            const count = memories.filter((m) => m.collectionId === col.id).length;
-            return (
-              <div
-                key={col.id}
-                onClick={() => setSelectedCollectionId(col.id)}
-                className="group relative bg-[#ffffff] rounded-2xl overflow-hidden border border-[#ebd6c7] shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
+        <div className="flex flex-col gap-6">
+          {collections.length === 0 ? (
+            <div className="bg-[#ffffff] p-12 text-center rounded-2xl border border-[#ebd6c7] flex flex-col items-center">
+              <FolderHeart className="w-12 h-12 text-[#cab067] mb-3" />
+              <h2 className="font-serif text-[22px] font-semibold text-[#241910] mb-1">
+                No Collections Created Yet
+              </h2>
+              <p className="text-[14px] text-[#444841] max-w-md mb-5 leading-relaxed">
+                You can gather your folded moments into themed scrapbooks anytime, or keep them nestled together in your jar.
+              </p>
+              <button
+                onClick={() => setIsCreatingNew(true)}
+                className="px-6 py-2.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[13px] font-semibold shadow-xs"
               >
-                {/* Cover Image banner */}
-                <div className="relative w-full h-44 overflow-hidden bg-[#ffeadb]">
-                  <img
-                    src={col.coverImage}
-                    alt={col.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                  {/* Washi tape badge */}
-                  <div className="absolute top-3 left-3 bg-[#ffffff]/90 backdrop-blur-xs px-3 py-1 rounded-full text-[11px] font-semibold text-[#241910] shadow-xs flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#715c1c]" />
-                    <span>{count} {count === 1 ? 'Memory' : 'Memories'}</span>
+                Create First Collection
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {collections.map((col) => {
+                const count = memories.filter((m) => m.collectionId === col.id).length;
+                return (
+                  <div
+                    key={col.id}
+                    onClick={() => setSelectedCollectionId(col.id)}
+                    className="group relative bg-[#ffffff] rounded-2xl overflow-hidden border border-[#ebd6c7] shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
+                  >
+                    {/* Cover Image banner */}
+                    <div className="relative w-full h-44 overflow-hidden bg-[#ffeadb]">
+                      <img
+                        src={col.coverImage}
+                        alt={col.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      {/* Washi tape badge */}
+                      <div className="absolute top-3 left-3 bg-[#ffffff]/90 backdrop-blur-xs px-3 py-1 rounded-full text-[11px] font-semibold text-[#241910] shadow-xs flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#715c1c]" />
+                        <span>
+                          {count} {count === 1 ? 'Memory' : 'Memories'}
+                        </span>
+                      </div>
+
+                      {/* Delete individual collection button */}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeleteSingle(col);
+                        }}
+                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#ffffff]/90 hover:bg-[#fdc7c9] text-[#795153] backdrop-blur-xs flex items-center justify-center shadow-xs transition-colors z-10"
+                        title={`Delete ${col.name} collection`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    {/* Details */}
+                    <div className="p-5 flex flex-col justify-between flex-1">
+                      <div>
+                        <h3 className="font-serif text-[20px] font-semibold text-[#241910] group-hover:text-[#55624f] transition-colors">
+                          {col.name}
+                        </h3>
+                        <p className="text-[13px] text-[#444841] mt-1 leading-relaxed">
+                          {col.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 mt-3 border-t border-[#ebd6c7]/50 flex items-center justify-between text-[12px] font-semibold text-[#7d5356]">
+                        <span>Open Album Envelope</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
                   </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Uncategorized Memories Card if any exist */}
+          {uncategorizedMemories.length > 0 && (
+            <div
+              onClick={() => setSelectedCollectionId('uncategorized')}
+              className="bg-[#fff1e8]/70 border border-[#ebd6c7] p-5 rounded-2xl flex items-center justify-between hover:bg-[#fae4d5]/70 transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#fae4d5] flex items-center justify-center text-[#7d5356]">
+                  <Inbox className="w-5 h-5" />
                 </div>
-
-                {/* Details */}
-                <div className="p-5 flex flex-col justify-between flex-1">
-                  <div>
-                    <h3 className="font-serif text-[20px] font-semibold text-[#241910] group-hover:text-[#55624f] transition-colors">
-                      {col.name}
-                    </h3>
-                    <p className="text-[13px] text-[#444841] mt-1 leading-relaxed">
-                      {col.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-3 border-t border-[#ebd6c7]/50 flex items-center justify-between text-[12px] font-semibold text-[#7d5356]">
-                    <span>Open Album Envelope</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
+                <div>
+                  <h4 className="font-serif text-[17px] font-semibold text-[#241910]">
+                    Uncategorized Memories
+                  </h4>
+                  <p className="text-[13px] text-[#444841]">
+                    {uncategorizedMemories.length}{' '}
+                    {uncategorizedMemories.length === 1 ? 'memory is' : 'memories are'} preserved outside
+                    of albums.
+                  </p>
                 </div>
               </div>
-            );
-          })}
+              <span className="text-[12px] font-semibold text-[#7d5356] flex items-center gap-1">
+                View Uncategorized →
+              </span>
+            </div>
+          )}
         </div>
       )}
     </div>

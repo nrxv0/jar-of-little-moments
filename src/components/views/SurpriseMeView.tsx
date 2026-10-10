@@ -22,8 +22,18 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
   const [currentMemory, setCurrentMemory] = useState<Memory | null>(null);
   const [isUnfolding, setIsUnfolding] = useState(false);
 
+  // If memories were cleared or current memory deleted, reset currentMemory
+  React.useEffect(() => {
+    if (currentMemory && !memories.find((m) => m.id === currentMemory.id)) {
+      setCurrentMemory(null);
+    }
+  }, [memories, currentMemory]);
+
   const handleUnfoldRandom = () => {
-    if (memories.length === 0) return;
+    if (memories.length === 0) {
+      onOpenAddModal();
+      return;
+    }
     setIsUnfolding(true);
     playFoldSound();
 
@@ -75,19 +85,27 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
           <div className="flex flex-col items-center py-6 z-10">
             {/* Pulsing floating lucky star */}
             <div
-              onClick={handleUnfoldRandom}
+              onClick={() => {
+                if (memories.length > 0) handleUnfoldRandom();
+                else onOpenAddModal();
+              }}
               className="cursor-pointer transform hover:scale-115 transition-all duration-300 animate-float my-4"
-              title="Click to unfold"
+              title={memories.length > 0 ? 'Click to unfold' : 'Fold your first star'}
             >
               <OrigamiStar size={96} colorId="butter" glow={true} rotation={14} />
             </div>
 
             <p className="font-serif italic text-[18px] text-[#444841] mt-4 mb-6 max-w-sm">
-              “There are {memories.length} folded moments sleeping inside your jar. Which one wants to greet you today?”
+              {memories.length === 0
+                ? 'Your jar is currently resting empty. Fold a gentle moment to begin filling it with blessings.'
+                : `“There are ${memories.length} folded moments sleeping inside your jar. Which one wants to greet you today?”`}
             </p>
 
             <button
-              onClick={handleUnfoldRandom}
+              onClick={() => {
+                if (memories.length > 0) handleUnfoldRandom();
+                else onOpenAddModal();
+              }}
               disabled={isUnfolding}
               className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[15px] font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
@@ -96,7 +114,13 @@ export const SurpriseMeView: React.FC<SurpriseMeViewProps> = ({
               ) : (
                 <Sparkles className="w-5 h-5" />
               )}
-              <span>{isUnfolding ? 'Unfolding paper...' : 'Reach In & Unfold a Star'}</span>
+              <span>
+                {isUnfolding
+                  ? 'Unfolding paper...'
+                  : memories.length === 0
+                  ? 'Fold Your First Star'
+                  : 'Reach In & Unfold a Star'}
+              </span>
             </button>
           </div>
         ) : (

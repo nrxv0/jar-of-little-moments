@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Memory, MoodId, StarColorId } from '../types';
-import { MOODS, STAR_COLORS, INITIAL_COLLECTIONS, AESTHETIC_PHOTOS } from '../data/constants';
+import { Memory, MoodId, StarColorId, Collection } from '../types';
+import { MOODS, STAR_COLORS, AESTHETIC_PHOTOS } from '../data/constants';
 import { OrigamiStar } from './OrigamiStar';
 import { playFoldSound, playStarDrop } from '../utils/audio';
 import { X, MapPin, ImagePlus, Sparkles, Loader2 } from 'lucide-react';
@@ -12,6 +12,7 @@ interface AddMemoryModalProps {
   onAddMemory: (memory: Memory) => void;
   initialPrompt?: string;
   totalCurrentStars: number;
+  collections: Collection[];
 }
 
 export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
@@ -20,12 +21,13 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
   onAddMemory,
   initialPrompt,
   totalCurrentStars,
+  collections,
 }) => {
   const [title, setTitle] = useState(initialPrompt || '');
   const [body, setBody] = useState('');
   const [selectedMood, setSelectedMood] = useState<MoodId>('peaceful');
   const [selectedColor, setSelectedColor] = useState<StarColorId>('butter');
-  const [selectedCollection, setSelectedCollection] = useState(INITIAL_COLLECTIONS[0]?.id || '');
+  const [selectedCollection, setSelectedCollection] = useState(collections[0]?.id || '');
   const [location, setLocation] = useState('');
   const [selectedPhoto, setSelectedPhoto] = useState<string>(AESTHETIC_PHOTOS[0].url);
   const [isFolding, setIsFolding] = useState(false);
@@ -71,7 +73,7 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
         time: today.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
         location: location.trim() || undefined,
         imageUrl: selectedPhoto || undefined,
-        collectionId: selectedCollection,
+        collectionId: selectedCollection || undefined,
         favorited: false,
         unfoldedCount: 0,
         xOffset: 20 + Math.floor(Math.random() * 55),
@@ -267,11 +269,12 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({
                 onChange={(e) => setSelectedCollection(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl bg-[#fff8f5] border border-[#ebd6c7] text-[#241910] text-[13px] focus:outline-none focus:border-[#55624f]"
               >
-                {INITIAL_COLLECTIONS.map((c) => (
+                {collections.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
                   </option>
                 ))}
+                <option value="">No Collection (Uncategorized)</option>
               </select>
             </div>
           </div>

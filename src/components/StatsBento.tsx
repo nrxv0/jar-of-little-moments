@@ -68,7 +68,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
           </div>
           <div className="flex items-center gap-1 text-[12px] text-[#55624f] font-semibold">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>All safely tucked inside</span>
+            <span>{totalStars === 0 ? 'Waiting for your first fold' : 'All safely tucked inside'}</span>
           </div>
         </div>
 
@@ -109,15 +109,25 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
             </span>
           </div>
           <div className="my-2">
-            <div className="font-serif text-[28px] text-[#241910] font-semibold leading-tight">
-              {dominantMood.name} {dominantMood.emoji}
-            </div>
+            {totalStars === 0 ? (
+              <div className="font-serif text-[24px] text-[#241910] font-semibold leading-tight">
+                Awaiting Stars ✨
+              </div>
+            ) : (
+              <div className="font-serif text-[28px] text-[#241910] font-semibold leading-tight">
+                {dominantMood.name} {dominantMood.emoji}
+              </div>
+            )}
             <div className="text-[13px] text-[#444841] font-medium mt-1">
-              {dominantMoodCount} stars collected
+              {totalStars === 0 ? 'Jar is ready for memories' : `${dominantMoodCount} stars collected`}
             </div>
           </div>
           <div className="text-[12px] text-[#7d5356] font-medium">
-            Followed by {runnerUpMood.name} ({runnerUpCount})
+            {totalStars === 0
+              ? 'Every mood is welcomed here'
+              : runnerUpCount > 0
+              ? `Followed by ${runnerUpMood.name} (${runnerUpCount})`
+              : 'Soft and peaceful days'}
           </div>
         </div>
 
@@ -141,7 +151,7 @@ export const StatsBento: React.FC<StatsBentoProps> = ({ memories }) => {
           </div>
           <div className="flex items-center gap-1 text-[12px] text-[#715c1c] font-semibold">
             <Award className="w-3.5 h-3.5" />
-            <span>Your longest streak yet!</span>
+            <span>{totalStars === 0 ? 'Begin your habit today' : 'Your longest streak yet!'}</span>
           </div>
         </div>
       </div>

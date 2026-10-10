@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
-import { ActiveTab, Memory } from './types';
+import { useState } from 'react';
+import { ActiveTab, Memory, Collection } from './types';
 import {
   getStoredMemories,
   saveStoredMemories,
+  getStoredCollections,
+  saveStoredCollections,
   resetToDefaults,
 } from './utils/storage';
 import { Header } from './components/Header';
@@ -26,6 +28,14 @@ export default function App() {
       return [];
     }
   });
+  const [collections, setCollections] = useState<Collection[]>(() => {
+    try {
+      return getStoredCollections();
+    } catch {
+      return [];
+    }
+  });
+
   const [selectedMemory, setSelectedMemory] = useState<Memory | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [initialPromptForAdd, setInitialPromptForAdd] = useState<string | undefined>(undefined);
@@ -35,6 +45,12 @@ export default function App() {
   const updateMemories = (newMemories: Memory[]) => {
     setMemories(newMemories);
     saveStoredMemories(newMemories);
+  };
+
+  // Save collections to storage whenever updated
+  const updateCollections = (newCollections: Collection[]) => {
+    setCollections(newCollections);
+    saveStoredCollections(newCollections);
   };
 
   const handleAddMemory = (newMemory: Memory) => {
@@ -57,9 +73,39 @@ export default function App() {
     updateMemories(updated);
   };
 
+  const handleCreateCollection = (newCol: Collection) => {
+    const updated = [...collections, newCol];
+    updateCollections(updated);
+  };
+
+  const handleDeleteCollection = (collectionId: string) => {
+    const updatedCollections = collections.filter((c) => c.id !== collectionId);
+    updateCollections(updatedCollections);
+    // Preserve memories and move them to uncategorized
+    const updatedMemories = memories.map((m) =>
+      m.collectionId === collectionId ? { ...m, collectionId: undefined } : m
+    );
+    updateMemories(updatedMemories);
+  };
+
+  const handleDeleteAllCollections = () => {
+    updateCollections([]);
+    // Preserve all memories and move them to uncategorized
+    const updatedMemories = memories.map((m) =>
+      m.collectionId ? { ...m, collectionId: undefined } : m
+    );
+    updateMemories(updatedMemories);
+  };
+
+  const handleEmptyJar = () => {
+    updateMemories([]);
+    setSelectedMemory(null);
+  };
+
   const handleResetDefaults = () => {
-    const { memories: defaultMemories } = resetToDefaults();
+    const { memories: defaultMemories, collections: defaultCollections } = resetToDefaults();
     setMemories(defaultMemories);
+    setCollections(defaultCollections);
   };
 
   const handleImportData = (data: Memory[]) => {
@@ -134,8 +180,12 @@ export default function App() {
         {activeTab === 'collections' && (
           <CollectionsView
             memories={memories}
+            collections={collections}
             onSelectMemory={(m) => setSelectedMemory(m)}
             onOpenAddModal={() => handleOpenAddModal()}
+            onCreateCollection={handleCreateCollection}
+            onDeleteCollection={handleDeleteCollection}
+            onDeleteAllCollections={handleDeleteAllCollections}
           />
         )}
       </main>
@@ -168,6 +218,7 @@ export default function App() {
         onAddMemory={handleAddMemory}
         initialPrompt={initialPromptForAdd}
         totalCurrentStars={memories.length}
+        collections={collections}
       />
 
       {/* Settings / Sanctuary Modal */}
@@ -175,8 +226,11 @@ export default function App() {
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
         memories={memories}
+        collections={collections}
         onResetDefaults={handleResetDefaults}
         onImportData={handleImportData}
+        onEmptyJar={handleEmptyJar}
+        onDeleteAllCollections={handleDeleteAllCollections}
       />
     </div>
   );

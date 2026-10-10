@@ -44,8 +44,19 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {recentCards.map((memory, index) => {
+      {recentCards.length === 0 ? (
+        <div className="bg-[#ffffff] rounded-2xl p-8 text-center border border-[#ebd6c7] flex flex-col items-center">
+          <Sparkles className="w-8 h-8 text-[#cab067] mb-2" />
+          <p className="font-serif text-[18px] font-semibold text-[#241910] mb-1">
+            No folded stars yet
+          </p>
+          <p className="text-[13px] text-[#444841] max-w-sm mb-1">
+            Tuck away today's tender moments and watch your sanctuary fill with folded blessings.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {recentCards.map((memory, index) => {
           const mood = MOODS[memory.mood] || MOODS.peaceful;
           const starColor = STAR_COLORS[memory.starColor] || STAR_COLORS.butter;
           const washiClass = washiTapes[index % washiTapes.length];
@@ -131,6 +142,7 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
           );
         })}
       </div>
+      )}
     </section>
   );
 };

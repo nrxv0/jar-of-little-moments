@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Memory } from '../types';
 import { STAR_COLORS } from '../data/constants';
+import { OrigamiStar } from './OrigamiStar';
 import { playJarTap, playChime } from '../utils/audio';
 import { Heart, Flower2, Sparkles } from 'lucide-react';
 
@@ -13,6 +14,7 @@ interface MemoryJarProps {
 export const MemoryJar: React.FC<MemoryJarProps> = ({
   memories,
   onSelectMemory,
+  onOpenAddModal,
 }) => {
   const [isJiggling, setIsJiggling] = useState(false);
   const [hoveredStarId, setHoveredStarId] = useState<string | null>(null);
@@ -120,13 +122,35 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
           <div className="absolute top-12 left-1/2 -translate-x-1/2 z-30 bg-[#fae4d5] px-4 py-1.5 rounded-sm shadow-xs rotate-[-2deg] flex items-center gap-1.5 border border-[#ebd6c7]/70 washi-tape pointer-events-none">
             <Heart className="w-3.5 h-3.5 text-[#715c1c] fill-[#715c1c]" />
             <span className="text-[12px] text-[#241910] font-semibold tracking-wide">
-              {memories.length} Little Joys Inside
+              {memories.length === 0 ? 'Jar is Ready for Stars' : `${memories.length} Little Joys Inside`}
             </span>
           </div>
 
           {/* INSIDE THE JAR: Layered Origami Lucky Stars */}
           <div className="relative w-full h-[270px] flex items-end justify-center">
-            {jarStars.map((memory, index) => {
+            {memories.length === 0 ? (
+              <div className="z-30 mb-8 flex flex-col items-center text-center px-4 animate-in fade-in">
+                <button
+                  type="button"
+                  onClick={onOpenAddModal}
+                  className="cursor-pointer transform hover:scale-115 transition-transform mb-2 focus:outline-none"
+                  title="Fold your first star"
+                >
+                  <OrigamiStar size={48} colorId="butter" glow={true} rotation={12} />
+                </button>
+                <p className="font-serif text-[15px] font-semibold text-[#241910] max-w-[210px] leading-snug">
+                  Your jar is waiting for its first memory
+                </p>
+                <button
+                  type="button"
+                  onClick={onOpenAddModal}
+                  className="mt-3 px-4 py-1.5 rounded-full bg-[#55624f] text-[#ffffff] hover:bg-[#3e4a38] text-[12px] font-semibold shadow-xs transition-all"
+                >
+                  Fold Your First Star
+                </button>
+              </div>
+            ) : (
+              jarStars.map((memory, index) => {
               const color = STAR_COLORS[memory.starColor] || STAR_COLORS.butter;
               const xPos = memory.xOffset ?? 20 + ((index * 23) % 65);
               const yPos = memory.yOffset ?? 25 + ((index * 19) % 65);
@@ -194,7 +218,8 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
                   </span>
                 </button>
               );
-            })}
+            })
+            )}
 
             {/* Clustered decorative base stars (filling bottom jar volume) */}
             <div className="absolute bottom-1 right-24 opacity-60 pointer-events-none">

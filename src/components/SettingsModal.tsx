@@ -1,22 +1,28 @@
 import React, { useState } from 'react';
-import { Memory } from '../types';
+import { Memory, Collection } from '../types';
 import { isSoundEnabled, setSoundEnabled } from '../utils/audio';
-import { Flower2, X, Download, FileText, Upload } from 'lucide-react';
+import { Flower2, X, Download, FileText, Upload, Trash2, FolderX } from 'lucide-react';
 
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   memories: Memory[];
+  collections?: Collection[];
   onResetDefaults: () => void;
   onImportData: (data: Memory[]) => void;
+  onEmptyJar: () => void;
+  onDeleteAllCollections: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
   onClose,
   memories,
+  collections = [],
   onResetDefaults,
   onImportData,
+  onEmptyJar,
+  onDeleteAllCollections,
 }) => {
   const [sound, setSound] = useState(isSoundEnabled());
 
@@ -158,11 +164,59 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </label>
         </div>
 
+        {/* Sanctuary & Jar Management */}
+        <div className="flex flex-col gap-2 pt-2 border-t border-[#ebd6c7]/60">
+          <label className="text-[12px] font-semibold text-[#795153] uppercase tracking-wider">
+            Sanctuary & Jar Management
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Are you sure you want to empty the jar?\n\nAll saved memories and folded stars will be permanently deleted. Your scrapbook collections will be preserved.'
+                  )
+                ) {
+                  onEmptyJar();
+                  alert('Your jar has been emptied. Ready for new gentle moments.');
+                  onClose();
+                }
+              }}
+              className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fdc7c9]/50 text-[#795153] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+            >
+              <Trash2 className="w-4 h-4 text-[#795153]" />
+              <span>Empty the Jar</span>
+            </button>
+
+            <button
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Are you sure you want to delete all collections?\n\nAll of your saved memories will be preserved as uncategorized.'
+                  )
+                ) {
+                  onDeleteAllCollections();
+                  alert('All collections deleted. All memories preserved.');
+                  onClose();
+                }
+              }}
+              className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#fff1e8] hover:bg-[#fdc7c9]/50 text-[#795153] text-[13px] font-semibold border border-[#ebd6c7] transition-colors"
+            >
+              <FolderX className="w-4 h-4 text-[#795153]" />
+              <span>Delete All Collections</span>
+            </button>
+          </div>
+        </div>
+
         {/* Reset */}
         <div className="pt-2 border-t border-[#ebd6c7]/60 flex items-center justify-between">
           <button
             onClick={() => {
-              if (window.confirm('Reset all memories to the original 24 starter blessings?')) {
+              if (
+                window.confirm(
+                  'Reset all memories to the starter sample blessings (1 per collection)?'
+                )
+              ) {
                 onResetDefaults();
                 alert('Restored starter memories.');
                 onClose();
@@ -170,7 +224,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
             className="text-[12px] text-[#7d5356] hover:underline"
           >
-            Reset to default 24 starter stars
+            Reset to starter stars (1 per collection)
           </button>
           <button
             onClick={onClose}
