@@ -74,6 +74,18 @@ export const RecentlyUnfolded: React.FC<RecentlyUnfoldedProps> = ({
                     src={memory.imageUrl}
                     alt={memory.imageAlt || memory.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      // Fallback gracefully on mobile network drop
+                      const target = e.currentTarget;
+                      target.style.display = 'none';
+                      const parent = target.parentElement;
+                      if (parent && !parent.querySelector('.fallback-placeholder')) {
+                        const fallback = document.createElement('div');
+                        fallback.className = 'fallback-placeholder w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#fff1e8] to-[#fae4d5] p-4 text-center';
+                        fallback.innerHTML = '<span class="font-serif italic text-[14px] text-[#444841]">Folded with warm light ✧</span>';
+                        parent.appendChild(fallback);
+                      }
+                    }}
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#fff1e8] to-[#fae4d5] p-4 text-center">

@@ -27,7 +27,7 @@ export const MemoryModal: React.FC<MemoryModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#241910]/40 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#241910]/50 transition-opacity duration-300"
       onClick={onClose}
     >
       <div
@@ -35,7 +35,7 @@ export const MemoryModal: React.FC<MemoryModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Washi Tape element over top-center */}
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-7 bg-[#fdc7c9]/90 backdrop-blur-xs rounded-xs shadow-xs flex items-center justify-center rotate-[-1.5deg] pointer-events-none border border-[#eeb9bb]/60 washi-tape">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-7 bg-[#fdc7c9] rounded-xs shadow-xs flex items-center justify-center rotate-[-1.5deg] pointer-events-none border border-[#eeb9bb]/60 washi-tape">
           <span className="text-[11px] font-semibold text-[#7d5356] tracking-widest uppercase opacity-85">
             ✿ sweet memory
           </span>
@@ -91,6 +91,9 @@ export const MemoryModal: React.FC<MemoryModalProps> = ({
               src={memory.imageUrl}
               alt={memory.imageAlt || memory.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
             />
             {memory.location && (
               <span className="absolute bottom-2 left-2 bg-[#241910]/70 backdrop-blur-xs text-[#ffffff] px-2.5 py-1 rounded text-[11px] font-medium flex items-center gap-1">

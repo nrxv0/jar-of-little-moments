@@ -29,7 +29,7 @@ export const MyJarView: React.FC<MyJarViewProps> = ({
       {/* Warm Hero Header */}
       <section className="relative pt-6 pb-2 flex flex-col items-center text-center max-w-3xl mx-auto">
         {/* Greeting Pill with subtle floating star */}
-        <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#ffeadb] border border-[#ebd6c7]/60 shadow-xs mb-3 animate-pulse">
+        <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#ffeadb] border border-[#ebd6c7]/60 shadow-xs mb-3">
           <Sparkles className="w-4 h-4 text-[#715c1c]" />
           <span className="text-[13px] font-semibold text-[#444841]">
             Hello, little dreamer • Today is Thursday, October 24

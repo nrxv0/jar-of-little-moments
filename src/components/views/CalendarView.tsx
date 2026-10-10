@@ -31,11 +31,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   // Map memories by day in this month
   const memoriesByDay: Record<number, Memory[]> = {};
   memories.forEach((m) => {
-    const [yStr, mStr, dStr] = m.date.split('-');
-    const y = parseInt(yStr, 10);
-    const mo = parseInt(mStr, 10) - 1;
-    const d = parseInt(dStr, 10);
-    if (y === currentYear && mo === currentMonth) {
+    if (!m?.date) return;
+    const parts = m.date.split('-');
+    if (parts.length < 3) return;
+    const y = parseInt(parts[0], 10);
+    const mo = parseInt(parts[1], 10) - 1;
+    const d = parseInt(parts[2], 10);
+    if (!isNaN(y) && !isNaN(mo) && !isNaN(d) && y === currentYear && mo === currentMonth) {
       if (!memoriesByDay[d]) memoriesByDay[d] = [];
       memoriesByDay[d].push(m);
     }

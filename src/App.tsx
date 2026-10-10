@@ -93,7 +93,7 @@ export default function App() {
       />
 
       {/* Main Content Body */}
-      <main className="flex-1 w-full pt-28 sm:pt-28 xl:pt-24">
+      <main className="flex-1 w-full pt-32 sm:pt-28 xl:pt-24">
         {activeTab === 'my-jar' && (
           <MyJarView
             memories={memories}

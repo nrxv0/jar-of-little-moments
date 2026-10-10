@@ -32,14 +32,20 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
 
   return (
     <section className="relative w-full rounded-3xl bg-gradient-to-b from-[#fff1e8]/70 via-[#ffeadb]/50 to-[#fae4d5]/60 p-6 md:p-10 flex flex-col items-center justify-center shadow-inner overflow-hidden border border-[#ebd6c7]/50">
-      {/* Ambient light bloom backdrops */}
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#fde092]/30 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute top-1/2 left-10 w-48 h-48 bg-[#ffdada]/30 rounded-full blur-2xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-56 h-56 bg-[#d9e7ce]/30 rounded-full blur-2xl pointer-events-none"></div>
+      {/* Ambient light bloom backdrops - soft and lightweight */}
+      <div
+        className="absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full pointer-events-none opacity-40 blur-2xl bg-[#fde092]"
+      ></div>
+      <div
+        className="absolute top-1/2 left-6 w-36 h-36 rounded-full pointer-events-none opacity-30 blur-xl bg-[#ffdada]"
+      ></div>
+      <div
+        className="absolute bottom-6 right-6 w-40 h-40 rounded-full pointer-events-none opacity-30 blur-xl bg-[#d9e7ce]"
+      ></div>
 
       {/* Little top label strip */}
-      <div className="relative z-10 mb-6 flex items-center gap-2 bg-[#ffffff]/85 backdrop-blur-sm px-4 py-1.5 rounded-full shadow-xs border border-[#ebd6c7]/60">
-        <span className="w-2 h-2 rounded-full bg-[#55624f] animate-ping"></span>
+      <div className="relative z-10 mb-6 flex items-center gap-2 bg-[#ffffff]/95 px-4 py-1.5 rounded-full shadow-xs border border-[#ebd6c7]/60">
+        <span className="w-2 h-2 rounded-full bg-[#55624f]"></span>
         <span className="text-[12px] text-[#444841] font-medium">
           Gentle Jar Physics • Tap any folded star to read
         </span>
@@ -81,9 +87,9 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
         </div>
 
         {/* Glass Jar Body */}
-        <div className="relative z-10 w-80 sm:w-96 h-[380px] -mt-1 rounded-[56px] rounded-t-[32px] bg-[#ffffff]/45 backdrop-blur-md shadow-[0_20px_45px_rgba(81,67,56,0.12),inset_0_1px_6px_rgba(255,255,255,0.95)] flex flex-col justify-end p-6 overflow-hidden border border-white/60">
+        <div className="relative z-10 w-80 sm:w-96 h-[380px] -mt-1 rounded-[56px] rounded-t-[32px] bg-[#ffffff]/75 shadow-[0_20px_45px_rgba(81,67,56,0.12),inset_0_1px_6px_rgba(255,255,255,0.95)] flex flex-col justify-end p-6 overflow-hidden border border-white/80">
           {/* Glass Specular Highlight Sheen (Left Curve) */}
-          <div className="absolute top-6 left-5 w-4 h-64 bg-gradient-to-b from-white/70 via-white/20 to-transparent rounded-full blur-[1px] pointer-events-none"></div>
+          <div className="absolute top-6 left-5 w-4 h-64 bg-gradient-to-b from-white/70 via-white/20 to-transparent rounded-full pointer-events-none"></div>
 
           {/* Glass Specular Highlight Sheen (Right Soft Glow) */}
           <div className="absolute top-10 right-6 w-2 h-44 bg-gradient-to-b from-white/40 to-transparent rounded-full pointer-events-none"></div>
@@ -111,7 +117,7 @@ export const MemoryJar: React.FC<MemoryJarProps> = ({
           </div>
 
           {/* Handwritten Washi Label on Glass */}
-          <div className="absolute top-12 left-1/2 -translate-x-1/2 z-30 bg-[#fae4d5]/95 backdrop-blur-xs px-4 py-1.5 rounded-sm shadow-xs rotate-[-2deg] flex items-center gap-1.5 border border-[#ebd6c7]/70 washi-tape pointer-events-none">
+          <div className="absolute top-12 left-1/2 -translate-x-1/2 z-30 bg-[#fae4d5] px-4 py-1.5 rounded-sm shadow-xs rotate-[-2deg] flex items-center gap-1.5 border border-[#ebd6c7]/70 washi-tape pointer-events-none">
             <Heart className="w-3.5 h-3.5 text-[#715c1c] fill-[#715c1c]" />
             <span className="text-[12px] text-[#241910] font-semibold tracking-wide">
               {memories.length} Little Joys Inside

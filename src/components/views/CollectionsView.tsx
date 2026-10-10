@@ -227,6 +227,9 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({
                     src={col.coverImage}
                     alt={col.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                   />
                   {/* Washi tape badge */}
                   <div className="absolute top-3 left-3 bg-[#ffffff]/90 backdrop-blur-xs px-3 py-1 rounded-full text-[11px] font-semibold text-[#241910] shadow-xs flex items-center gap-1.5">
